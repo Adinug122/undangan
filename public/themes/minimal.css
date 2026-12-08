@@ -1,36 +1,1982 @@
+/* ==========================================================================
+   Minimal — clean editorial wedding invitation with white doves
+   ========================================================================== */
+
 .theme-minimal {
-    --paper-color: #fff;
-    --muted-color: #6b7280;
-    --line-color: rgba(31, 41, 55, 0.14);
-    font-family: Arial, Helvetica, sans-serif;
+    --m-ink: #2d2a26;
+    --m-ink-soft: #514b45;
+    --m-muted: #7a7268;
+    --m-paper: #fcfaf6;
+    --m-sand: #f2ece2;
+    --m-sand-deep: #e5dacb;
+    --m-line: rgba(45, 42, 38, 0.14);
+    --m-accent: var(--accent-color);
+    --m-accent-deep: #5c4838;
+    --m-accent-deep: color-mix(in srgb, var(--accent-color), #231d18 46%);
+    --m-accent-soft: #f0eae2;
+    --m-accent-soft: color-mix(in srgb, var(--accent-color), #fff 88%);
+    --m-on-dark-accent: #d3bda8;
+    --m-on-dark-accent: color-mix(in srgb, var(--accent-color), #fff 58%);
+    --paper-color: var(--m-paper);
+    --muted-color: var(--m-muted);
+    --line-color: var(--m-line);
+    background:
+        radial-gradient(circle at 12% 8%, rgba(138, 111, 92, 0.09), transparent 34rem),
+        radial-gradient(circle at 88% 92%, rgba(138, 111, 92, 0.08), transparent 30rem),
+        #e8e1d6;
+    color: var(--m-ink);
+    font-family: "Jost", "Segoe UI", Arial, sans-serif;
 }
 
-.theme-minimal .cover h1,
-.theme-minimal .hero h2,
-.theme-minimal .section-heading h2,
-.theme-minimal .person-card h3,
-.theme-minimal .closing h2 {
-    font-family: Arial, Helvetica, sans-serif;
-    letter-spacing: -0.055em;
+.theme-minimal .invitation-shell {
+    width: min(100%, 64rem);
+    overflow: visible;
+    background: var(--m-paper);
+    box-shadow: 0 0 6rem rgba(48, 38, 28, 0.16);
+}
+
+.theme-minimal [id] {
+    scroll-margin-top: 6rem;
+}
+
+.theme-minimal ::selection {
+    background: var(--m-accent-deep);
+    color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Typography helpers
+   -------------------------------------------------------------------------- */
+
+.theme-minimal .minimal-overline {
+    margin: 0;
+    color: var(--m-accent-deep);
+    font-family: "Jost", sans-serif;
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.34em;
+    line-height: 1.7;
+    text-transform: uppercase;
+}
+
+.theme-minimal .minimal-overline--light {
+    color: var(--m-on-dark-accent);
+}
+
+.theme-minimal .minimal-heading {
+    margin: 0.55rem 0 0.9rem;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(2.1rem, 6vw, 3.35rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+}
+
+.theme-minimal .minimal-heading em,
+.theme-minimal .minimal-heading span {
+    color: var(--m-accent);
+    font-style: italic;
+    font-weight: 400;
+}
+
+.theme-minimal .minimal-head {
+    max-width: 41rem;
+    margin: 0 auto clamp(2.75rem, 6vw, 4rem);
+    text-align: center;
+}
+
+.theme-minimal .minimal-head__index {
+    display: inline-grid;
+    width: 2.1rem;
+    height: 2.1rem;
+    margin-bottom: 1rem;
+    place-items: center;
+    border: 1px solid var(--m-line);
+    border-radius: 50%;
+    color: var(--m-accent);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 0.82rem;
+    font-style: italic;
+}
+
+.theme-minimal .minimal-head__sub {
+    max-width: 32rem;
+    margin: 0 auto;
+    color: var(--m-muted);
+    font-size: 0.89rem;
+    font-weight: 300;
+    line-height: 1.95;
+}
+
+.theme-minimal .minimal-head--light {
+    color: #fff;
+}
+
+.theme-minimal .minimal-head--light .minimal-head__index {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: var(--m-on-dark-accent);
+}
+
+.theme-minimal .minimal-head--light .minimal-heading {
+    color: #fff;
+}
+
+.theme-minimal .minimal-head--light .minimal-heading em {
+    color: var(--m-on-dark-accent);
+}
+
+.theme-minimal .minimal-head--light .minimal-overline {
+    color: var(--m-on-dark-accent);
+}
+
+.theme-minimal .minimal-head--light .minimal-head__sub {
+    color: rgba(255, 255, 255, 0.66);
+}
+
+/* --------------------------------------------------------------------------
+   Buttons & links
+   -------------------------------------------------------------------------- */
+
+.theme-minimal .minimal-btn,
+.theme-minimal .button {
+    display: inline-flex;
+    min-height: 2.7rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.72rem 1.4rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: "Jost", sans-serif;
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition:
+        background-color 220ms ease,
+        border-color 220ms ease,
+        color 220ms ease,
+        box-shadow 220ms ease,
+        transform 220ms ease;
+}
+
+.theme-minimal .minimal-btn svg {
+    width: 1rem;
+    height: 1rem;
+    transition: transform 220ms ease;
+}
+
+.theme-minimal .minimal-btn:hover {
+    transform: translateY(-1px);
+}
+
+.theme-minimal .minimal-btn:hover svg {
+    transform: translateX(0.18rem);
+}
+
+.theme-minimal .minimal-btn--solid,
+.theme-minimal .button--primary {
+    border-color: var(--m-accent-deep);
+    background: var(--m-accent-deep);
+    color: #fff;
+    box-shadow: 0 0.8rem 1.8rem rgba(35, 29, 24, 0.16);
+}
+
+.theme-minimal .minimal-btn--solid:hover,
+.theme-minimal .button--primary:hover {
+    border-color: var(--m-accent);
+    background: var(--m-accent);
+    color: #fff;
+    box-shadow: 0 1rem 2.2rem rgba(35, 29, 24, 0.22);
+}
+
+.theme-minimal .minimal-btn--quiet,
+.theme-minimal .button--quiet {
+    border-color: var(--m-line);
+    background: transparent;
+    color: var(--m-ink-soft);
+}
+
+.theme-minimal .minimal-btn--quiet:hover,
+.theme-minimal .button--quiet:hover {
+    border-color: var(--m-accent);
+    background: transparent;
+    color: var(--m-accent-deep);
+}
+
+.theme-minimal .minimal-btn:focus-visible,
+.theme-minimal .button:focus-visible,
+.theme-minimal a:focus-visible,
+.theme-minimal .minimal-nav__brand:focus-visible {
+    outline: 2px solid var(--m-accent);
+    outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Fixed floating navigation
+   -------------------------------------------------------------------------- */
+
+.theme-minimal .minimal-nav {
+    position: fixed;
+    z-index: 18;
+    top: max(0.85rem, env(safe-area-inset-top));
+    left: 50%;
+    display: flex;
+    width: min(calc(100% - 1.6rem), 58rem);
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0.55rem 0.5rem 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 999px;
+    background: rgba(252, 250, 246, 0.82);
+    box-shadow: 0 1rem 2.6rem rgba(47, 37, 27, 0.13);
+    transform: translateX(-50%);
+    -webkit-backdrop-filter: blur(18px) saturate(1.1);
+    backdrop-filter: blur(18px) saturate(1.1);
+}
+
+.theme-minimal .minimal-nav__brand {
+    display: grid;
+    width: 2.35rem;
+    height: 2.35rem;
+    flex: 0 0 2.35rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--m-accent-deep);
+    color: #fff;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 0.95rem;
+    font-style: italic;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.theme-minimal .minimal-nav__links {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.8vw, 1.9rem);
+}
+
+.theme-minimal .minimal-nav__links a {
+    position: relative;
+    padding-block: 0.35rem;
+    color: var(--m-muted);
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 200ms ease;
+}
+
+.theme-minimal .minimal-nav__links a::after {
+    position: absolute;
+    right: 0;
+    bottom: 0.1rem;
+    left: 0;
+    height: 1px;
+    background: var(--m-accent);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 240ms ease;
+}
+
+.theme-minimal .minimal-nav__links a:hover {
+    color: var(--m-accent-deep);
+}
+
+.theme-minimal .minimal-nav__links a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.theme-minimal .minimal-nav__cta {
+    display: inline-flex;
+    min-height: 2.35rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.55rem 1.15rem;
+    border-radius: 999px;
+    background: var(--m-accent-deep);
+    color: #fff;
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background-color 200ms ease;
+}
+
+.theme-minimal .minimal-nav__cta:hover {
+    background: var(--m-accent);
+}
+
+/* --------------------------------------------------------------------------
+   Cover with flying white doves
+   -------------------------------------------------------------------------- */
+
+.theme-minimal .cover.minimal-cover {
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    display: block;
+    width: min(100%, 64rem);
+    height: 100vh;
+    height: 100svh;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin-inline: auto;
+    padding: clamp(1rem, 4vw, 2rem);
+    overflow-x: hidden;
+    overflow-y: auto;
+    background:
+        radial-gradient(circle at 50% 18%, color-mix(in srgb, var(--m-accent), #fff 84%), transparent 27rem),
+        radial-gradient(circle at 14% 82%, rgba(255, 255, 255, 0.9), transparent 18rem),
+        linear-gradient(180deg, #fdfbf7 0%, #f7f1e8 62%, #f2ebe1 100%);
+    color: var(--m-ink);
+    text-align: center;
+}
+
+.theme-minimal .minimal-cover__halo {
+    position: absolute;
+    z-index: 0;
+    top: 5%;
+    left: 50%;
+    width: min(72vw, 26rem);
+    aspect-ratio: 1;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.72), transparent 70%);
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.theme-minimal .minimal-cover__halo::before,
+.theme-minimal .minimal-cover__halo::after {
+    position: absolute;
+    border: 1px solid var(--m-line);
+    border-radius: 50%;
+    content: "";
+}
+
+.theme-minimal .minimal-cover__halo::before {
+    inset: 9%;
+}
+
+.theme-minimal .minimal-cover__halo::after {
+    inset: 20%;
+    border-color: rgba(45, 42, 38, 0.08);
+}
+
+.theme-minimal .minimal-cover__inner {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    min-height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-block: clamp(1.4rem, 4vh, 2.6rem);
+}
+
+.theme-minimal .minimal-cover__arch {
+    position: relative;
+    width: clamp(9.8rem, 40vw, 15.2rem);
+    margin-bottom: 1.5rem;
+    padding: 0.45rem;
+    border: 1px solid var(--m-sand-deep);
+    border-radius: 999px 999px 1.1rem 1.1rem;
+    background: #fff;
+    box-shadow:
+        0 0 0 0.45rem rgba(255, 255, 255, 0.55),
+        0 1.7rem 3.2rem rgba(66, 51, 37, 0.17);
+}
+
+.theme-minimal .minimal-cover__arch::after {
+    position: absolute;
+    z-index: 2;
+    inset: 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 999px 999px 0.7rem 0.7rem;
+    content: "";
+    pointer-events: none;
+}
+
+.theme-minimal .minimal-cover__arch img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 999px 999px 0.75rem 0.75rem;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.theme-minimal .minimal-cover__monogram {
+    display: flex;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    align-items: center;
+    justify-content: center;
+    gap: 0.08em;
+    border-radius: 999px 999px 0.75rem 0.75rem;
+    background:
+        radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.85), transparent 58%),
+        var(--m-sand);
+    color: var(--m-accent-deep);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(2.2rem, 8vw, 3.3rem);
     font-weight: 500;
 }
 
-.theme-minimal .eyebrow {
+.theme-minimal .minimal-cover__monogram em {
+    margin-inline: 0.2em;
+    color: var(--m-accent);
+    font-size: 0.7em;
+}
+
+.theme-minimal .minimal-cover__overline {
+    color: var(--m-accent-deep);
+}
+
+.theme-minimal .minimal-cover__names {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.05em 0.32em;
+    margin: 0.45rem 0 0.45rem;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(2.7rem, 10vw, 4.6rem);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.02;
+}
+
+.theme-minimal .minimal-cover__names em {
+    color: var(--m-accent);
+    font-size: 0.72em;
+    font-style: italic;
+    font-weight: 400;
+}
+
+.theme-minimal .minimal-cover__date {
+    margin: 0.2rem 0 0;
+    color: var(--m-ink-soft);
+    font-size: 0.64rem;
+    font-weight: 400;
+    letter-spacing: 0.24em;
+    line-height: 1.8;
+    text-transform: uppercase;
+}
+
+.theme-minimal .minimal-cover__guest {
+    margin: 0 0 1.35rem;
+    color: var(--m-muted);
+    font-size: 0.72rem;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    line-height: 1.85;
+}
+
+.theme-minimal .minimal-cover__guest strong {
+    color: var(--m-ink);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.theme-minimal .minimal-cover .minimal-btn {
+    min-width: 11.5rem;
+}
+
+.theme-minimal .minimal-cover__hint {
+    margin: 1.15rem 0 0;
+    color: var(--m-muted);
+    font-size: 0.58rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    line-height: 1.8;
+}
+
+/* Doves */
+
+.theme-minimal .minimal-doves {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.theme-minimal .minimal-dove {
+    position: absolute;
+    display: block;
+    width: clamp(3.1rem, 8vw, 5rem);
+    animation: minimal-dove-hover 7s ease-in-out infinite;
+    filter: drop-shadow(0 0.9rem 1rem rgba(61, 47, 34, 0.2));
+    will-change: transform;
+}
+
+.theme-minimal .minimal-dove img {
+    display: block;
+    width: 100%;
+    height: auto;
+    animation: minimal-dove-arrive 1.35s cubic-bezier(0.22, 0.75, 0.28, 1) both;
+    animation-delay: var(--dove-delay, 0.3s);
+}
+
+.theme-minimal .minimal-dove--one {
+    top: 8%;
+    left: 5%;
+    transform: rotate(-16deg);
+}
+
+.theme-minimal .minimal-dove--two {
+    top: 16%;
+    right: 4%;
+    width: clamp(2.6rem, 6.4vw, 4rem);
+    animation-delay: 0.6s;
+    transform: rotate(15deg) scaleX(-1);
+}
+
+.theme-minimal .minimal-dove--three {
+    top: 43%;
+    left: 2.5%;
+    width: clamp(2rem, 5vw, 3.2rem);
+    animation-delay: 1.1s;
+    transform: rotate(-27deg);
+}
+
+.theme-minimal .minimal-dove--four {
+    right: 3%;
+    bottom: 26%;
+    width: clamp(2.1rem, 5.4vw, 3.4rem);
+    animation-delay: 1.5s;
+    transform: rotate(24deg) scaleX(-1);
+}
+
+@keyframes minimal-dove-arrive {
+    from {
+        opacity: 0;
+        transform: translate(-2.5rem, 2.2rem) scale(0.55) rotate(-18deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) rotate(0);
+    }
+}
+
+@keyframes minimal-dove-hover {
+    0%,
+    100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -0.55rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Dove divider
+   -------------------------------------------------------------------------- */
+
+.theme-minimal .minimal-divider {
+    display: flex;
+    width: min(100%, 14rem);
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    margin: 1.05rem auto 1rem;
+}
+
+.theme-minimal .minimal-divider span {
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, transparent, var(--m-line));
+}
+
+.theme-minimal .minimal-divider span:last-child {
+    background: linear-gradient(90deg, var(--m-line), transparent);
+}
+
+.theme-minimal .minimal-divider img {
+    display: block;
+    width: 1.5rem;
+    height: auto;
+    opacity: 0.9;
+}
+
+.theme-minimal .minimal-divider--light span {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4));
+}
+
+.theme-minimal .minimal-divider--light span:last-child {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.4), transparent);
+}
+
+.theme-minimal .minimal-divider--light img {
+    filter: brightness(0) invert(1);
+    opacity: 0.75;
+}
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+
+.theme-minimal .minimal-hero {
+    position: relative;
+    display: flex;
+    min-height: 100vh;
+    min-height: 100svh;
+    align-items: flex-end;
+    justify-content: center;
+    padding: clamp(7.5rem, 16vh, 10rem) clamp(1.3rem, 6vw, 4rem) clamp(4rem, 9vh, 6rem);
+    overflow: hidden;
+    background: var(--m-sand);
+}
+
+.theme-minimal .minimal-hero__image,
+.theme-minimal .minimal-hero__shade,
+.theme-minimal .minimal-hero__texture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.theme-minimal .minimal-hero__image {
+    object-fit: cover;
+    object-position: center 32%;
+}
+
+.theme-minimal .minimal-hero__shade {
+    background: linear-gradient(
+        180deg,
+        rgba(22, 18, 15, 0.45) 0%,
+        rgba(22, 18, 15, 0.1) 28%,
+        rgba(22, 18, 15, 0.32) 58%,
+        rgba(22, 18, 15, 0.88) 100%
+    );
+}
+
+.theme-minimal .minimal-hero__texture {
+    background:
+        radial-gradient(circle at 50% 34%, color-mix(in srgb, var(--m-accent), #fff 78%), transparent 26rem),
+        linear-gradient(180deg, #fbf8f2, var(--m-sand));
+}
+
+.theme-minimal .minimal-hero__ring {
+    position: absolute;
+    z-index: 1;
+    width: clamp(16rem, 44vw, 30rem);
+    aspect-ratio: 1;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.theme-minimal .minimal-hero__ring--one {
+    top: 16%;
+    left: -12%;
+}
+
+.theme-minimal .minimal-hero__ring--two {
+    right: -14%;
+    bottom: 8%;
+    width: clamp(12rem, 32vw, 21rem);
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+.theme-minimal .minimal-hero__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    width: min(100%, 44rem);
+    flex-direction: column;
+    align-items: center;
+    color: #fff;
+    text-align: center;
+}
+
+.theme-minimal .minimal-hero__overline {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.theme-minimal .minimal-hero__names {
+    margin: 0.8rem 0 0.85rem;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(3.2rem, 13vw, 6.4rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 0.94;
+    text-shadow: 0 1rem 3rem rgba(26, 20, 15, 0.3);
+}
+
+.theme-minimal .minimal-hero__names em {
+    color: var(--m-on-dark-accent);
+    font-size: 0.64em;
+    font-style: italic;
+    font-weight: 400;
+}
+
+.theme-minimal .minimal-hero__meta {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.66rem;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    line-height: 1.9;
+    text-transform: uppercase;
+}
+
+.theme-minimal .minimal-hero__invite {
+    max-width: 31rem;
+    margin: 1.5rem auto 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.86rem;
+    font-weight: 300;
+    line-height: 1.9;
+}
+
+.theme-minimal .minimal-scroll {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 2.2rem;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.55rem;
+    letter-spacing: 0.34em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.theme-minimal .minimal-scroll i {
+    display: block;
+    width: 1px;
+    height: 2.8rem;
+    background: linear-gradient(180deg, currentColor, transparent);
+    animation: minimal-scroll-line 2.4s ease-in-out infinite;
+    transform-origin: top;
+}
+
+.theme-minimal .minimal-hero--plain .minimal-hero__content {
+    color: var(--m-ink);
+}
+
+.theme-minimal .minimal-hero--plain .minimal-hero__overline {
+    color: var(--m-accent-deep);
+}
+
+.theme-minimal .minimal-hero--plain .minimal-hero__names em {
+    color: var(--m-accent);
+}
+
+.theme-minimal .minimal-hero--plain .minimal-hero__meta {
+    color: var(--m-ink-soft);
+}
+
+.theme-minimal .minimal-hero--plain .minimal-hero__invite {
+    color: var(--m-muted);
+}
+
+.theme-minimal .minimal-hero--plain .minimal-scroll {
+    color: var(--m-accent-deep);
+}
+
+.theme-minimal .minimal-hero--plain .minimal-hero__ring--one {
+    border-color: rgba(45, 42, 38, 0.1);
+}
+
+.theme-minimal .minimal-hero--plain .minimal-hero__ring--two {
+    border-color: rgba(45, 42, 38, 0.07);
+}
+
+@keyframes minimal-scroll-line {
+    0%,
+    100% {
+        opacity: 0.35;
+        transform: scaleY(0.6);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Intro / With love
+   -------------------------------------------------------------------------- */
+
+.theme-minimal .minimal-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(2.5rem, 7vw, 5rem);
+    align-items: center;
+    padding: clamp(4.5rem, 10vw, 7rem) clamp(1.35rem, 7vw, 5.5rem);
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 8% 10%, rgba(255, 255, 255, 0.8), transparent 20rem),
+        var(--m-paper);
+}
+
+.theme-minimal .minimal-intro__media {
+    position: relative;
+    width: min(100%, 22rem);
+    justify-self: center;
+    padding: 0.9rem;
+}
+
+.theme-minimal .minimal-intro__photo {
+    position: relative;
+    margin: 0;
+    padding: 0.5rem;
+    border: 1px solid var(--m-line);
+    background: #fff;
+    box-shadow: 1.1rem 1.1rem 0 -1px var(--m-sand-deep);
+}
+
+.theme-minimal .minimal-intro__photo::after {
+    position: absolute;
+    inset: 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    content: "";
+    pointer-events: none;
+}
+
+.theme-minimal .minimal-intro__photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center;
+}
+
+.theme-minimal .minimal-intro__index {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    display: grid;
+    width: 3.2rem;
+    height: 3.2rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--m-accent-deep);
+    color: #fff;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 0.9rem;
+    font-style: italic;
+    box-shadow: 0 0.7rem 1.4rem rgba(35, 29, 24, 0.18);
+}
+
+.theme-minimal .minimal-intro__dove {
+    position: absolute;
+    right: 0.4rem;
+    bottom: -1.3rem;
+    width: 3.4rem;
+    filter: drop-shadow(0 0.6rem 0.7rem rgba(61, 47, 34, 0.18));
+    transform: rotate(12deg);
+}
+
+.theme-minimal .minimal-intro__body {
+    max-width: 31rem;
+    text-align: left;
+}
+
+.theme-minimal .minimal-intro__body .minimal-heading {
+    margin-top: 0.6rem;
+}
+
+.theme-minimal .minimal-intro__text {
+    margin: 1.5rem 0 0;
+    color: var(--m-muted);
+    font-size: 0.92rem;
+    font-weight: 300;
+    line-height: 2.05;
+    white-space: pre-line;
+}
+
+.theme-minimal .minimal-intro__signature {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: 2rem;
+    color: var(--m-accent-deep);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    line-height: 1;
+}
+
+.theme-minimal .minimal-intro__signature span {
+    width: 2.5rem;
+    height: 1px;
+    background: var(--m-line);
+}
+
+.theme-minimal .minimal-intro--solo {
+    display: block;
+    text-align: center;
+}
+
+.theme-minimal .minimal-intro--solo .minimal-intro__body {
+    margin-inline: auto;
+    text-align: center;
+}
+
+.theme-minimal .minimal-intro--solo .minimal-intro__signature {
+    justify-content: center;
+}
+
+/* --------------------------------------------------------------------------
+   Couple
+   -------------------------------------------------------------------------- */
+
+.theme-minimal .minimal-couple {
+    padding: clamp(4.5rem, 10vw, 7rem) clamp(1.35rem, 7vw, 5.5rem);
+    background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.72), transparent 28rem),
+        linear-gradient(180deg, var(--m-sand), var(--m-paper));
+}
+
+.theme-minimal .minimal-couple__grid {
+    display: grid;
+    max-width: 49rem;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: clamp(1rem, 4vw, 3rem);
+    align-items: center;
+    margin: 0 auto;
+}
+
+.theme-minimal .minimal-person {
+    text-align: center;
+}
+
+.theme-minimal .minimal-person__photo {
+    position: relative;
+    width: min(100%, 16.5rem);
+    margin: 0 auto 1.45rem;
+    padding: 0.45rem;
+    border: 1px solid var(--m-line);
+    border-radius: 999px 999px 0.9rem 0.9rem;
+    background: #fff;
+    box-shadow: 0 1.4rem 2.7rem rgba(64, 49, 35, 0.11);
+}
+
+.theme-minimal .minimal-person__photo::after {
+    position: absolute;
+    z-index: 2;
+    inset: 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 999px 999px 0.55rem 0.55rem;
+    content: "";
+    pointer-events: none;
+}
+
+.theme-minimal .minimal-person__photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 999px 999px 0.55rem 0.55rem;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.theme-minimal .minimal-person__monogram {
+    display: grid;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    place-items: center;
+    border-radius: 999px 999px 0.55rem 0.55rem;
+    background:
+        radial-gradient(circle at 50% 32%, rgba(255, 255, 255, 0.9), transparent 60%),
+        var(--m-sand);
+    color: var(--m-accent-deep);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(2.4rem, 8vw, 3.6rem);
+    font-weight: 500;
+}
+
+.theme-minimal .minimal-person__role {
+    margin: 0;
+    color: var(--m-accent-deep);
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+}
+
+.theme-minimal .minimal-person__name {
+    margin: 0.45rem 0 0.55rem;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1.7rem, 5vw, 2.25rem);
+    font-weight: 500;
+    letter-spacing: 0.005em;
+    line-height: 1.2;
+}
+
+.theme-minimal .minimal-person__parents {
+    max-width: 18rem;
+    margin: 0 auto;
+    color: var(--m-muted);
+    font-size: 0.8rem;
+    font-weight: 300;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+.theme-minimal .minimal-couple__amp {
+    display: grid;
+    width: 3.4rem;
+    height: 3.4rem;
+    place-items: center;
+    border: 1px solid var(--m-line);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--m-accent);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 2rem;
+    font-style: italic;
+    line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Save the date + events
+   -------------------------------------------------------------------------- */
+
+.theme-minimal .minimal-save {
+    position: relative;
+    padding: clamp(4.5rem, 10vw, 7rem) clamp(1.35rem, 7vw, 5.5rem);
+    overflow: hidden;
+    background:
+        linear-gradient(145deg, rgba(24, 19, 15, 0.32), rgba(24, 19, 15, 0.08)),
+        var(--m-accent-deep);
+    color: #fff;
+    text-align: center;
+}
+
+.theme-minimal .minimal-save__glow {
+    position: absolute;
+    top: -14rem;
+    left: 50%;
+    width: min(80vw, 42rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.14), transparent 68%);
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.theme-minimal .minimal-save .minimal-head,
+.theme-minimal .minimal-save .minimal-countdown,
+.theme-minimal .minimal-save .minimal-events,
+.theme-minimal .minimal-save__note {
+    position: relative;
+    z-index: 1;
+}
+
+.theme-minimal .minimal-countdown {
+    display: grid;
+    width: min(100%, 30rem);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin: 0 auto clamp(2.5rem, 6vw, 3.5rem);
+}
+
+.theme-minimal .minimal-countdown > div {
+    padding: 1rem 0.25rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.075);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.theme-minimal .minimal-countdown strong {
+    display: block;
+    color: #fff;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1.7rem, 5vw, 2.25rem);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.theme-minimal .minimal-countdown span {
+    display: block;
+    margin-top: 0.45rem;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.52rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.theme-minimal .minimal-events {
+    display: grid;
+    max-width: 51rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0 auto;
+}
+
+.theme-minimal .minimal-event {
+    position: relative;
+    padding: 2.4rem clamp(1.2rem, 4vw, 2.1rem) 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 1.15rem;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.9), transparent 16rem),
+        var(--m-paper);
+    color: var(--m-ink);
+    text-align: center;
+    box-shadow: 0 1.4rem 3rem rgba(22, 17, 13, 0.16);
+}
+
+.theme-minimal .minimal-event__count {
+    position: absolute;
+    top: 1.15rem;
+    right: 1.3rem;
+    color: var(--m-accent);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    opacity: 0.6;
+}
+
+.theme-minimal .minimal-event__name {
+    margin: 0;
+    color: var(--m-accent-deep);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+}
+
+.theme-minimal .minimal-event__date {
+    margin: 0.55rem 0 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1.2rem, 3.5vw, 1.45rem);
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.theme-minimal .minimal-event__time {
+    margin: 0.2rem 0 0;
+    color: var(--m-ink-soft);
+    font-size: 0.68rem;
     letter-spacing: 0.15em;
+    text-transform: uppercase;
 }
 
-.theme-minimal .button {
-    border-radius: 0.2rem;
+.theme-minimal .minimal-event__place {
+    margin: 1rem 0 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.45;
 }
 
-.theme-minimal .person-card,
-.theme-minimal .event-card,
-.theme-minimal .gift-card,
+.theme-minimal .minimal-event__address {
+    margin: 0.35rem auto 0;
+    max-width: 20rem;
+    color: var(--m-muted);
+    font-size: 0.77rem;
+    font-weight: 300;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.theme-minimal .minimal-event__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.4rem;
+}
+
+.theme-minimal .minimal-event .minimal-btn {
+    min-height: 2.25rem;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.52rem;
+    letter-spacing: 0.17em;
+}
+
+.theme-minimal .minimal-save__note {
+    max-width: 28rem;
+    margin: 2rem auto 0;
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 0.7rem;
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    line-height: 1.9;
+}
+
+/* --------------------------------------------------------------------------
+   Gallery
+   -------------------------------------------------------------------------- */
+
+.theme-minimal .minimal-gallery {
+    padding: clamp(4.5rem, 10vw, 7rem) clamp(1.35rem, 7vw, 5.5rem);
+    background:
+        radial-gradient(circle at 88% 4%, rgba(255, 255, 255, 0.8), transparent 20rem),
+        var(--m-paper);
+}
+
+.theme-minimal .minimal-gallery__grid {
+    max-width: 53rem;
+    margin: 0 auto;
+    columns: 2;
+    column-gap: 0.8rem;
+}
+
+.theme-minimal .minimal-gallery__grid.minimal-gallery__grid--single {
+    max-width: 35rem;
+    columns: 1;
+}
+
+@media (min-width: 960px) {
+    .theme-minimal .minimal-gallery__grid.minimal-gallery__grid--many {
+        max-width: 56rem;
+        columns: 3;
+    }
+}
+
+.theme-minimal .minimal-gallery__item {
+    display: block;
+    width: 100%;
+    margin: 0 0 0.8rem;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--m-line);
+    border-radius: 0.8rem;
+    background: var(--m-sand);
+    break-inside: avoid;
+    cursor: zoom-in;
+}
+
+.theme-minimal .minimal-gallery__item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 450ms ease, filter 450ms ease;
+}
+
+.theme-minimal .minimal-gallery__item:hover img {
+    filter: saturate(1.03);
+    transform: scale(1.035);
+}
+
+.theme-minimal .lightbox__close {
+    border-color: rgba(255, 255, 255, 0.45);
+    color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Quote band
+   -------------------------------------------------------------------------- */
+
+.theme-minimal .minimal-quote-band {
+    position: relative;
+    padding: clamp(4rem, 9vw, 6rem) clamp(1.4rem, 8vw, 6rem);
+    overflow: hidden;
+    border-block: 1px solid var(--m-line);
+    background:
+        radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.72), transparent 24rem),
+        var(--m-sand);
+    text-align: center;
+}
+
+.theme-minimal .minimal-quote-band__dove {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: clamp(10rem, 30vw, 17rem);
+    opacity: 0.075;
+    transform: translate(-50%, -50%) rotate(-10deg);
+    pointer-events: none;
+}
+
+.theme-minimal .minimal-quote-band .minimal-overline {
+    position: relative;
+    z-index: 1;
+}
+
+.theme-minimal .minimal-quote-band blockquote {
+    position: relative;
+    z-index: 1;
+    max-width: 40rem;
+    margin: 1.2rem auto 1rem;
+    color: var(--m-ink);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1.35rem, 4.4vw, 1.95rem);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0.005em;
+    line-height: 1.65;
+}
+
+.theme-minimal .minimal-quote-band blockquote > span {
+    margin-right: 0.1em;
+    color: var(--m-accent);
+    font-size: 1.5em;
+    line-height: 0;
+    vertical-align: -0.18em;
+}
+
+.theme-minimal .minimal-quote-band cite {
+    position: relative;
+    z-index: 1;
+    color: var(--m-muted);
+    font-size: 0.6rem;
+    font-style: normal;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Wedding gift
+   -------------------------------------------------------------------------- */
+
+.theme-minimal .minimal-gift {
+    padding: clamp(4.5rem, 10vw, 7rem) clamp(1.35rem, 7vw, 5.5rem);
+    background:
+        radial-gradient(circle at 12% 90%, rgba(255, 255, 255, 0.8), transparent 20rem),
+        var(--m-paper);
+}
+
+.theme-minimal .minimal-gifts {
+    display: grid;
+    max-width: 45rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0 auto;
+}
+
+.theme-minimal .minimal-giftcard {
+    position: relative;
+    padding: 2.1rem 1.3rem 1.7rem;
+    overflow: hidden;
+    border: 1px solid var(--m-line);
+    border-radius: 1.2rem;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.9), transparent 13rem),
+        linear-gradient(180deg, #fffdf9, var(--m-sand));
+    text-align: center;
+}
+
+.theme-minimal .minimal-giftcard::before {
+    position: absolute;
+    top: -5rem;
+    left: 50%;
+    width: 13rem;
+    aspect-ratio: 1;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    content: "";
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.theme-minimal .minimal-giftcard__logo {
+    position: relative;
+    display: block;
+    width: 4.2rem;
+    height: 1.7rem;
+    margin: 0 auto 0.75rem;
+    object-fit: contain;
+}
+
+.theme-minimal .minimal-giftcard__bank {
+    position: relative;
+    margin: 0;
+    color: var(--m-accent-deep);
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+}
+
+.theme-minimal .minimal-giftcard__number {
+    position: relative;
+    margin: 0.4rem 0 0.2rem;
+    overflow-wrap: anywhere;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1.35rem, 4.6vw, 1.75rem);
+    font-weight: 600;
+    letter-spacing: 0.055em;
+    line-height: 1.4;
+}
+
+.theme-minimal .minimal-giftcard__holder {
+    position: relative;
+    margin: 0 0 1.2rem;
+    color: var(--m-muted);
+    font-size: 0.75rem;
+    font-weight: 300;
+}
+
+.theme-minimal .minimal-giftcard__button {
+    position: relative;
+    min-height: 2.35rem;
+    padding-inline: 1.3rem;
+    font-size: 0.55rem;
+}
+
+.theme-minimal .minimal-gift__thanks {
+    margin: 0;
+    color: var(--m-muted);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   Wishes (Livewire component)
+   -------------------------------------------------------------------------- */
+
+.theme-minimal .wishes {
+    position: relative;
+    padding: clamp(4.5rem, 10vw, 7rem) clamp(1.35rem, 7vw, 5.5rem);
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.9), transparent 24rem),
+        linear-gradient(180deg, var(--m-sand), var(--m-paper));
+}
+
+.theme-minimal .wishes .section-heading {
+    max-width: 36rem;
+    margin: 0 auto clamp(2rem, 5vw, 2.8rem);
+}
+
+.theme-minimal .wishes .section-heading h2 {
+    margin: 0.5rem 0 0.8rem;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(2rem, 5.5vw, 2.85rem);
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    line-height: 1.15;
+}
+
+.theme-minimal .wishes .section-heading > p:last-child {
+    max-width: 27rem;
+    margin-inline: auto;
+    color: var(--m-muted);
+    font-size: 0.85rem;
+    font-weight: 300;
+    line-height: 1.9;
+}
+
+.theme-minimal .wishes .eyebrow {
+    color: var(--m-accent-deep);
+    font-size: 0.62rem;
+    letter-spacing: 0.34em;
+}
+
+.theme-minimal .wishes-form {
+    max-width: 35rem;
+    gap: 0.9rem;
+    margin: 0 auto 2.5rem;
+    padding: clamp(1.3rem, 5vw, 1.9rem);
+    border: 1px solid var(--m-line);
+    border-radius: 1.2rem;
+    background: rgba(255, 255, 255, 0.6);
+    text-align: left;
+    box-shadow: 0 1.2rem 2.6rem rgba(61, 47, 34, 0.06);
+}
+
+.theme-minimal .wishes-form .form-field {
+    gap: 0.4rem;
+    color: var(--m-ink-soft);
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.theme-minimal .wishes-form .form-field input,
+.theme-minimal .wishes-form .form-field textarea {
+    padding: 0.78rem 0.9rem;
+    border: 1px solid var(--m-line);
+    border-radius: 0.65rem;
+    background: #fff;
+    color: var(--m-ink);
+    font-family: "Jost", sans-serif;
+    font-size: 0.88rem;
+    font-weight: 300;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.theme-minimal .wishes-form .form-field input:focus,
+.theme-minimal .wishes-form .form-field textarea:focus {
+    border-color: var(--m-accent);
+    outline: 1px solid var(--m-accent);
+}
+
+.theme-minimal .wishes-form .form-field input[readonly] {
+    background: var(--m-sand);
+}
+
+.theme-minimal .wishes-form .button {
+    width: 100%;
+    margin-top: 0.2rem;
+}
+
+.theme-minimal .wishes-list {
+    max-width: 35rem;
+    gap: 0.7rem;
+}
+
 .theme-minimal .wish-card {
-    border-radius: 0;
-    box-shadow: none;
+    gap: 0.9rem;
+    padding: 1.05rem;
+    border: 1px solid var(--m-line);
+    border-radius: 0.9rem;
+    background: rgba(255, 255, 255, 0.55);
 }
 
-.theme-minimal .person-card__photo {
-    border-radius: 0;
+.theme-minimal .wish-card__initial {
+    background: var(--m-accent-deep);
+    color: #fff;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.theme-minimal .wish-card__name {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.theme-minimal .wish-card__message {
+    color: var(--m-muted);
+    font-size: 0.85rem;
+    font-weight: 300;
+    line-height: 1.85;
+}
+
+.theme-minimal .wish-card__date {
+    color: var(--m-accent);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.theme-minimal .wishes-empty {
+    color: var(--m-muted);
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+.theme-minimal .pagination {
+    color: var(--m-muted);
+    font-size: 0.68rem;
+}
+
+.theme-minimal .form-success {
+    background: #edf4ec;
+    color: #2b5d33;
+    border-radius: 0.6rem;
+}
+
+.theme-minimal .form-error {
+    color: #a33434;
+    font-size: 0.72rem;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   Closing
+   -------------------------------------------------------------------------- */
+
+.theme-minimal .minimal-closing {
+    position: relative;
+    display: grid;
+    min-height: 92vh;
+    min-height: 92svh;
+    place-items: center;
+    padding: clamp(5rem, 12vw, 8rem) clamp(1.35rem, 7vw, 5rem);
+    overflow: hidden;
+    background: var(--m-accent-deep);
+    color: #fff;
+    text-align: center;
+}
+
+.theme-minimal .minimal-closing__bg,
+.theme-minimal .minimal-closing__shade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.theme-minimal .minimal-closing__bg {
+    object-fit: cover;
+    object-position: center 30%;
+}
+
+.theme-minimal .minimal-closing__shade {
+    background:
+        radial-gradient(circle at 50% 50%, rgba(24, 19, 15, 0.3), rgba(24, 19, 15, 0.72) 75%),
+        linear-gradient(180deg, rgba(24, 19, 15, 0.55), rgba(24, 19, 15, 0.82));
+}
+
+.theme-minimal .minimal-closing__content {
+    position: relative;
+    z-index: 2;
+    max-width: 37rem;
+}
+
+.theme-minimal .minimal-closing__names {
+    margin: 0.65rem 0 0.3rem;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(2.9rem, 11vw, 5.1rem);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1;
+    text-shadow: 0 1rem 2.6rem rgba(20, 15, 11, 0.35);
+}
+
+.theme-minimal .minimal-closing__names em {
+    color: var(--m-on-dark-accent);
+    font-size: 0.66em;
+    font-style: italic;
+    font-weight: 400;
+}
+
+.theme-minimal .minimal-closing__text {
+    max-width: 32rem;
+    margin: 1.5rem auto 0;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.87rem;
+    font-weight: 300;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+.theme-minimal .minimal-closing__salam {
+    margin: 1.6rem 0 0;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    line-height: 1.9;
+    text-transform: uppercase;
+}
+
+.theme-minimal .minimal-closing__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.4rem;
+    margin-top: 2.6rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    color: rgba(255, 255, 255, 0.52);
+    font-size: 0.55rem;
+    letter-spacing: 0.18em;
+    line-height: 1.8;
+    text-transform: uppercase;
+}
+
+.theme-minimal .minimal-closing__dove {
+    position: absolute;
+    z-index: 1;
+    display: block;
+    width: clamp(3.6rem, 9vw, 5.5rem);
+    opacity: 0.88;
+    filter: drop-shadow(0 1rem 1.2rem rgba(16, 12, 8, 0.38));
+    pointer-events: none;
+    animation: minimal-dove-hover 8s ease-in-out infinite;
+}
+
+.theme-minimal .minimal-closing__dove--left {
+    top: 14%;
+    left: 7%;
+    transform: rotate(-18deg);
+}
+
+.theme-minimal .minimal-closing__dove--right {
+    right: 7%;
+    bottom: 16%;
+    width: clamp(2.8rem, 7vw, 4.4rem);
+    animation-delay: 1.4s;
+    transform: rotate(20deg) scaleX(-1);
+}
+
+/* --------------------------------------------------------------------------
+   Music control
+   -------------------------------------------------------------------------- */
+
+.theme-minimal .music-control {
+    right: max(1rem, calc((100vw - 64rem) / 2 + 1rem));
+}
+
+.theme-minimal .music-control__button {
+    width: 2.9rem;
+    height: 2.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: var(--m-accent-deep);
+    box-shadow: 0 0.9rem 1.8rem rgba(35, 29, 24, 0.24);
+}
+
+.theme-minimal .music-control__button svg {
+    width: 1.05rem;
+    height: 1.05rem;
+}
+
+.theme-minimal .music-control__error {
+    border-radius: 0.55rem;
+    font-size: 0.7rem;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+    .theme-minimal .minimal-intro {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+    }
+
+    .theme-minimal .minimal-intro__body {
+        max-width: 36rem;
+        text-align: center;
+    }
+
+    .theme-minimal .minimal-intro__signature {
+        justify-content: center;
+    }
+
+    .theme-minimal .minimal-intro__media {
+        width: min(100%, 20rem);
+    }
+}
+
+@media (max-width: 720px) {
+    .theme-minimal .minimal-nav {
+        padding: 0.42rem 0.45rem;
+    }
+
+    .theme-minimal .minimal-nav__links {
+        display: none;
+    }
+
+    .theme-minimal .minimal-nav__cta {
+        margin-left: auto;
+    }
+
+    .theme-minimal .minimal-cover__arch {
+        width: clamp(9rem, 48vw, 13rem);
+        margin-bottom: 1.25rem;
+    }
+
+    .theme-minimal .minimal-cover__hint {
+        max-width: 15rem;
+    }
+
+    .theme-minimal .minimal-dove--three,
+    .theme-minimal .minimal-dove--four {
+        opacity: 0.85;
+    }
+
+    .theme-minimal .minimal-hero {
+        min-height: 100svh;
+    }
+
+    .theme-minimal .minimal-intro,
+    .theme-minimal .minimal-couple,
+    .theme-minimal .minimal-save,
+    .theme-minimal .minimal-gallery,
+    .theme-minimal .minimal-gift,
+    .theme-minimal .wishes {
+        padding-inline: 1.3rem;
+    }
+
+    .theme-minimal .minimal-couple__grid {
+        max-width: 23rem;
+        grid-template-columns: 1fr;
+        gap: 1.4rem;
+    }
+
+    .theme-minimal .minimal-couple__amp {
+        margin-inline: auto;
+    }
+
+    .theme-minimal .minimal-events,
+    .theme-minimal .minimal-gifts {
+        grid-template-columns: 1fr;
+        max-width: 26rem;
+    }
+
+    .theme-minimal .minimal-gallery__grid {
+        columns: 2;
+    }
+
+    .theme-minimal .minimal-gallery__grid.minimal-gallery__grid--single {
+        columns: 1;
+    }
+
+    .theme-minimal .minimal-closing__dove--left {
+        top: 9%;
+        left: 4%;
+    }
+
+    .theme-minimal .minimal-closing__dove--right {
+        right: 4%;
+        bottom: 9%;
+    }
+
+    .theme-minimal .minimal-closing__footer {
+        flex-direction: column;
+        gap: 0.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .theme-minimal .minimal-cover__names {
+        font-size: clamp(2.5rem, 12vw, 3.4rem);
+    }
+
+    .theme-minimal .minimal-cover__date {
+        font-size: 0.58rem;
+        letter-spacing: 0.18em;
+    }
+
+    .theme-minimal .minimal-cover__guest {
+        margin-bottom: 1.1rem;
+    }
+
+    .theme-minimal .minimal-cover__hint {
+        margin-top: 0.95rem;
+        font-size: 0.53rem;
+    }
+
+    .theme-minimal .minimal-dove--three,
+    .theme-minimal .minimal-dove--four {
+        display: none;
+    }
+
+    .theme-minimal .minimal-hero__names {
+        font-size: clamp(2.9rem, 15vw, 4.3rem);
+    }
+
+    .theme-minimal .minimal-hero__invite {
+        font-size: 0.8rem;
+    }
+
+    .theme-minimal .minimal-intro__photo {
+        box-shadow: 0.8rem 0.8rem 0 -1px var(--m-sand-deep);
+    }
+
+    .theme-minimal .minimal-intro__index {
+        width: 2.7rem;
+        height: 2.7rem;
+    }
+
+    .theme-minimal .minimal-intro__dove {
+        width: 2.8rem;
+    }
+
+    .theme-minimal .minimal-countdown {
+        gap: 0.35rem;
+    }
+
+    .theme-minimal .minimal-countdown > div {
+        padding: 0.8rem 0.15rem 0.7rem;
+    }
+
+    .theme-minimal .minimal-countdown span {
+        font-size: 0.46rem;
+        letter-spacing: 0.14em;
+    }
+
+    .theme-minimal .minimal-event {
+        padding-inline: 1.1rem;
+    }
+
+    .theme-minimal .minimal-event__actions {
+        display: grid;
+    }
+
+    .theme-minimal .minimal-gallery__grid {
+        columns: 2;
+        column-gap: 0.55rem;
+    }
+
+    .theme-minimal .minimal-gallery__item {
+        margin-bottom: 0.55rem;
+        border-radius: 0.65rem;
+    }
+
+    .theme-minimal .minimal-closing__salam {
+        font-size: 0.52rem;
+        letter-spacing: 0.14em;
+    }
+}
+
+@media print {
+    .theme-minimal .minimal-nav,
+    .theme-minimal .music-control,
+    .theme-minimal .minimal-scroll {
+        display: none !important;
+    }
+
+    .theme-minimal .cover.minimal-cover {
+        position: static;
+        height: auto;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Scroll reveal
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+    html.minimal-js .theme-minimal [data-reveal],
+    html.minimal-js .theme-minimal .wishes .section-heading,
+    html.minimal-js .theme-minimal .wishes-form {
+        opacity: 0;
+        translate: 0 1.5rem;
+        transition:
+            opacity 760ms ease,
+            translate 760ms cubic-bezier(0.22, 0.7, 0.25, 1);
+        transition-delay: var(--reveal-delay, 0s);
+        will-change: opacity, translate;
+    }
+
+    html.minimal-js .theme-minimal [data-reveal].is-revealed,
+    html.minimal-js .theme-minimal .wishes .section-heading.is-revealed,
+    html.minimal-js .theme-minimal .wishes-form.is-revealed {
+        opacity: 1;
+        translate: 0 0;
+        will-change: auto;
+    }
+}
+
+@media print {
+    html.minimal-js .theme-minimal [data-reveal],
+    html.minimal-js .theme-minimal .wishes .section-heading,
+    html.minimal-js .theme-minimal .wishes-form {
+        opacity: 1 !important;
+        translate: none !important;
+    }
 }

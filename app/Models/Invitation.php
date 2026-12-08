@@ -70,7 +70,7 @@ class Invitation extends Model
      */
     public const THEME_OPTIONS = [
         'classic' => 'Classic — hangat dan serif',
-        'minimal' => 'Minimal — bersih dan sans-serif',
+        'minimal' => 'Minimal — bersih dan elegan',
         'undangan-jawa' => 'Undangan Jawa — tradisional dan elegan',
         'wayang' => 'Wayang — artistik dan klasik',
         'undangan-reality' => 'Reality — modern dan neon',
