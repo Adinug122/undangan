@@ -1,0 +1,126 @@
+.theme-undangan-jawa .invitation-shell {
+    --accent-color: #c9a45c;
+    --paper-color: #211612;
+    --muted-color: #c7b99f;
+    --line-color: rgba(201, 164, 92, 0.3);
+    background: #190d0d;
+    color: #f5eddf;
+    font-family: Poppins, Arial, sans-serif;
+}
+
+.theme-undangan-jawa .hero {
+    background: linear-gradient(180deg, #241013, #32151a 65%, #1c1010);
+}
+
+.theme-undangan-jawa .opening,
+.theme-undangan-jawa .events,
+.theme-undangan-jawa .wishes {
+    background: #241214;
+}
+
+.theme-undangan-jawa .couple,
+.theme-undangan-jawa .gallery {
+    background: #1b1010;
+}
+
+.theme-undangan-jawa .gifts {
+    background: linear-gradient(160deg, #391920, #1e1012);
+}
+
+.theme-undangan-jawa .closing {
+    background: radial-gradient(ellipse at center, #54252c, #170c0d 75%);
+}
+
+.theme-undangan-jawa .section-heading h2,
+.theme-undangan-jawa .hero h2,
+.theme-undangan-jawa .closing h2 {
+    color: #f2e3c8;
+    font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.theme-undangan-jawa .section-heading > p:last-child,
+.theme-undangan-jawa .hero__date,
+.theme-undangan-jawa .hero__location,
+.theme-undangan-jawa .opening__source {
+    color: #c7b99f;
+}
+
+.theme-undangan-jawa .person-card,
+.theme-undangan-jawa .event-card,
+.theme-undangan-jawa .gift-card,
+.theme-undangan-jawa .wish-card {
+    border: 1px solid var(--line-color);
+    background: linear-gradient(145deg, #442027, #281317);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    color: #f5eddf;
+}
+
+.theme-undangan-jawa .person-card h3,
+.theme-undangan-jawa .event-card h3,
+.theme-undangan-jawa .gift-card__number,
+.theme-undangan-jawa .wish-card__name {
+    color: #f2dfbd;
+    font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.theme-undangan-jawa .person-card__parents,
+.theme-undangan-jawa .event-card__time,
+.theme-undangan-jawa .event-card__place,
+.theme-undangan-jawa .event-card__address,
+.theme-undangan-jawa .gift-card__holder,
+.theme-undangan-jawa .wish-card__message,
+.theme-undangan-jawa .wish-card__date {
+    color: #d3c1a1;
+}
+
+.theme-undangan-jawa .person-card__photo {
+    border: 0.25rem solid #c9a45c;
+    border-radius: 48% 48% 0.25rem 0.25rem;
+}
+
+.theme-undangan-jawa .event-card__actions .button--primary,
+.theme-undangan-jawa .gift-card .button--primary {
+    background: linear-gradient(120deg, #a87c39, #ead39a, #a87c39);
+    color: #2a1710;
+}
+
+.theme-undangan-jawa .event-card__actions .button--quiet {
+    border-color: #c9a45c;
+    color: #f0d99c;
+}
+
+.theme-undangan-jawa .gallery__item {
+    border: 1px solid #b78e4d;
+    box-shadow: 0 0 1rem rgba(201, 164, 92, 0.2);
+}
+
+.theme-undangan-jawa .gallery__item img {
+    filter: sepia(0.22) saturate(0.75);
+}
+
+.theme-undangan-jawa .form-field {
+    color: #d9c9ad;
+}
+
+.theme-undangan-jawa .form-field input,
+.theme-undangan-jawa .form-field textarea {
+    border-color: rgba(183, 142, 77, 0.55);
+    background: #211416;
+    color: #f7e8ca;
+}
+
+.theme-undangan-jawa .form-field input:focus,
+.theme-undangan-jawa .form-field textarea:focus {
+    border-color: #c9a45c;
+    outline-color: #c9a45c;
+}
+
+.theme-undangan-jawa .form-success {
+    background: #3b2920;
+    color: #f2dfbd;
+}
+
+.theme-undangan-jawa .footer-section {
+    background: radial-gradient(ellipse at center, #54252c, #170c0d 75%);
+    color: #f5eddf;
+}

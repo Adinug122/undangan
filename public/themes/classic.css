@@ -1,0 +1,34 @@
+.theme-classic {
+    --paper-color: #fbf7f0;
+    --muted-color: #776d62;
+    --line-color: rgba(91, 73, 55, 0.18);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.theme-classic .cover h1,
+.theme-classic .hero h2,
+.theme-classic .section-heading h2,
+.theme-classic .person-card h3,
+.theme-classic .closing h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    letter-spacing: -0.035em;
+}
+
+.theme-classic .cover__content {
+    padding: 3rem 1rem;
+}
+
+.theme-classic .button {
+    border-radius: 999px;
+}
+
+.theme-classic .person-card,
+.theme-classic .event-card,
+.theme-classic .gift-card,
+.theme-classic .wish-card {
+    border-radius: 0.35rem;
+}
+
+.theme-classic .person-card__photo {
+    border-radius: 48% 48% 0.25rem 0.25rem;
+}

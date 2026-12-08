@@ -1,0 +1,36 @@
+.theme-minimal {
+    --paper-color: #fff;
+    --muted-color: #6b7280;
+    --line-color: rgba(31, 41, 55, 0.14);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.theme-minimal .cover h1,
+.theme-minimal .hero h2,
+.theme-minimal .section-heading h2,
+.theme-minimal .person-card h3,
+.theme-minimal .closing h2 {
+    font-family: Arial, Helvetica, sans-serif;
+    letter-spacing: -0.055em;
+    font-weight: 500;
+}
+
+.theme-minimal .eyebrow {
+    letter-spacing: 0.15em;
+}
+
+.theme-minimal .button {
+    border-radius: 0.2rem;
+}
+
+.theme-minimal .person-card,
+.theme-minimal .event-card,
+.theme-minimal .gift-card,
+.theme-minimal .wish-card {
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.theme-minimal .person-card__photo {
+    border-radius: 0;
+}

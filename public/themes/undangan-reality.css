@@ -1,0 +1,149 @@
+.theme-undangan-reality .invitation-shell {
+    --accent-color: #f81006;
+    --paper-color: #101612;
+    --muted-color: #a6b0a7;
+    --line-color: rgba(85, 195, 168, 0.32);
+    background: #070c04;
+    color: #e1eaf0;
+    font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+}
+
+.theme-undangan-reality .hero,
+.theme-undangan-reality .opening,
+.theme-undangan-reality .couple,
+.theme-undangan-reality .events,
+.theme-undangan-reality .gallery,
+.theme-undangan-reality .gifts,
+.theme-undangan-reality .wishes,
+.theme-undangan-reality .closing {
+    background: #0f140a;
+}
+
+.theme-undangan-reality .hero {
+    background: radial-gradient(ellipse at 50% 20%, #1b2d20, #0f140a 72%);
+}
+
+.theme-undangan-reality .section-heading h2,
+.theme-undangan-reality .hero h2,
+.theme-undangan-reality .closing h2 {
+    color: #e1eaf0;
+    font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+}
+
+.theme-undangan-reality .section-heading > p:last-child,
+.theme-undangan-reality .hero__date,
+.theme-undangan-reality .hero__location,
+.theme-undangan-reality .opening__source {
+    color: #a8b0a0;
+}
+
+.theme-undangan-reality .person-card,
+.theme-undangan-reality .gift-card,
+.theme-undangan-reality .wish-card {
+    border: 1px solid var(--line-color);
+    background: linear-gradient(145deg, #1a2820, #101713);
+    box-shadow: 0 0 1.5rem rgba(62, 194, 168, 0.08);
+    color: #e1eaf0;
+}
+
+.theme-undangan-reality .event-card {
+    border: 1px solid #3ec2a8;
+    background: #e1eaf0;
+    box-shadow: 0 0 0 3px #070c04, 0 0 0 4px #3ec2a8, 0 0 30px #3ec2a833, 0 15px 35px #0006;
+    color: #282f2d;
+}
+
+.theme-undangan-reality .person-card h3,
+.theme-undangan-reality .gift-card__number,
+.theme-undangan-reality .wish-card__name {
+    color: #e1eaf0;
+    font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 700;
+}
+
+.theme-undangan-reality .person-card p,
+.theme-undangan-reality .person-card__parents,
+.theme-undangan-reality .gift-card__holder,
+.theme-undangan-reality .wish-card__message,
+.theme-undangan-reality .wish-card__date {
+    color: #a8b0a0;
+}
+
+.theme-undangan-reality .event-card h3 {
+    color: #282f2d;
+}
+
+.theme-undangan-reality .event-card p,
+.theme-undangan-reality .event-card .eyebrow,
+.theme-undangan-reality .event-card__time,
+.theme-undangan-reality .event-card__place,
+.theme-undangan-reality .event-card__address {
+    color: #4a524f;
+}
+
+.theme-undangan-reality .event-card__actions .button--quiet {
+    border-color: #4a524f;
+    color: #282f2d;
+}
+
+.theme-undangan-reality .person-card__photo {
+    border: 1px solid #3ec2a8;
+    box-shadow: 0 0 1.25rem rgba(62, 194, 168, 0.35);
+    filter: saturate(0.8) contrast(1.05);
+}
+
+.theme-undangan-reality .gallery__item {
+    border: 1px solid #f81006;
+    box-shadow: 0 0 1.2rem rgba(248, 16, 6, 0.3);
+}
+
+.theme-undangan-reality .gallery__item img {
+    filter: saturate(0.7) contrast(1.15) brightness(0.85);
+}
+
+.theme-undangan-reality .countdown__grid > div {
+    border-color: #3ec2a8;
+    background: rgba(62, 194, 168, 0.04);
+}
+
+.theme-undangan-reality .countdown__grid strong {
+    color: #fc3a1e;
+    text-shadow: 0 0 0.8rem rgba(248, 16, 6, 0.4);
+}
+
+.theme-undangan-reality .form-field {
+    color: #b9c1b1;
+}
+
+.theme-undangan-reality .form-field input,
+.theme-undangan-reality .form-field textarea {
+    border-color: rgba(62, 194, 168, 0.55);
+    border-radius: 0.15rem;
+    background: #101713;
+    color: #e1eaf0;
+}
+
+.theme-undangan-reality .form-field input:focus,
+.theme-undangan-reality .form-field textarea:focus {
+    border-color: #f81006;
+    outline-color: #f81006;
+    box-shadow: 0 0 0.8rem rgba(248, 16, 6, 0.3);
+}
+
+.theme-undangan-reality .form-success {
+    background: #14251b;
+    color: #63c1b3;
+}
+
+.theme-undangan-reality .button--primary {
+    background: #f81006;
+    box-shadow: 0 0 1.2rem rgba(248, 16, 6, 0.35);
+    color: #fff;
+}
+
+.theme-undangan-reality .footer-section {
+    background: radial-gradient(ellipse at center, #3a0a05, #070c04 75%);
+    color: #e1eaf0;
+}
