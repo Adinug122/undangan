@@ -73,6 +73,7 @@ it('renders Wayang with saved invitation details and the public wishes form', fu
         ->assertSee('Pendopo Resepsi')
         ->assertSee('a.n. Ayu Bima')
         ->assertSee('123456')
+        ->assertSee('/img/banks/bca.svg')
         ->assertSee('/storage/covers/wayang.jpg')
         ->assertSee('/storage/gallery/portrait.jpg')
         ->assertSee('/storage/music/gamelan.mp3')

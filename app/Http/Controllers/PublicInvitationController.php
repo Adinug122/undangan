@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Invitation;
+use App\Support\BankLogo;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -161,6 +162,7 @@ class PublicInvitationController extends Controller
             $bank = $gift['bank'] ?? null;
             $number = $gift['number'] ?? null;
             $name = $gift['name'] ?? null;
+            $logo = $gift['logo'] ?? null;
 
             if (! is_string($bank) || ! is_string($number) || ! is_string($name)) {
                 continue;
@@ -170,6 +172,8 @@ class PublicInvitationController extends Controller
                 'bank' => $bank,
                 'number' => $number,
                 'holder' => $name,
+                'logo' => $this->publicAssetUrl(is_string($logo) ? $logo : null)
+                    ?? BankLogo::url($bank),
             ];
         }
 

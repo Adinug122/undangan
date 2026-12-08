@@ -455,6 +455,14 @@ a {
     background: color-mix(in srgb, var(--accent-color), #fff 96%);
 }
 
+.gift-card__logo {
+    display: block;
+    width: 4.25rem;
+    height: 1.7rem;
+    margin: 0 auto 1rem;
+    object-fit: contain;
+}
+
 .gift-card__bank {
     margin: 0 0 0.5rem;
     color: var(--accent-color);

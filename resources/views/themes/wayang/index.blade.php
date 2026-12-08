@@ -289,6 +289,7 @@ footer p{opacity:.85;font-size:.85rem;margin:2px 0}
         <div style="margin-top:16px;display:flex;flex-direction:column;gap:12px;align-items:center">
           @foreach ($dataUndangan['gifts'] as $gift)
             <div style="background:#fff;border:2px solid #d9b765;border-radius:14px;padding:14px;width:min(100%,300px);text-align:center">
+              <img src="{{ $gift['logo'] }}" alt="Logo {{ $gift['bank'] }}" loading="lazy" style="display:block;width:110px;height:44px;object-fit:contain;margin:0 auto 10px">
               <p style="font-weight:600;margin:0 0 6px">{{ $gift['bank'] }}</p>
               <p style="font-size:1.1rem;margin:0 0 8px">{{ $gift['number'] }}</p>
               <p style="margin:0;font-size:.85rem">a.n. {{ $gift['holder'] }}</p>

@@ -124,7 +124,17 @@ class InvitationForm
                     ->schema([
                         TextInput::make('bank')
                             ->label('Nama bank')
+                            ->placeholder('Contoh: BCA, BNI, Mandiri')
+                            ->helperText('Logo bank otomatis muncul untuk bank umum (BCA, BNI, BRI, Mandiri, BSI, dan lainnya).')
                             ->required(),
+                        FileUpload::make('logo')
+                            ->label('Logo bank')
+                            ->helperText('Opsional. Unggah logo bila ingin tampilan khusus.')
+                            ->image()
+                            ->imagePreviewHeight('80')
+                            ->disk('public')
+                            ->visibility('public')
+                            ->directory('undangan/bank'),
                         TextInput::make('number')
                             ->label('Nomor rekening')
                             ->required(),
@@ -132,7 +142,7 @@ class InvitationForm
                             ->label('Nama pemilik rekening')
                             ->required(),
                     ])
-                    ->columns(3)
+                    ->columns(2)
                     ->columnSpanFull(),
             ]);
     }

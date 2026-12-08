@@ -144,7 +144,20 @@
             <section class="gift-section section">
                 <p class="eyebrow reveal">TANDA KASIH</p><h2 class="section-title reveal">Wedding <span class="script">Gift</span></h2>
                 <p class="section-desc reveal">Doa restu Anda merupakan hadiah terindah bagi kami. Namun apabila ingin berbagi tanda kasih, dapat melalui:</p>
-                <div class="bank-card reveal"><div class="bank-top"><span>{{ $undangan['bank'] }}</span><span>✦</span></div><p class="account-number">{{ $undangan['rekening'] }}</p><p>a.n. {{ $undangan['atas_nama'] }}</p><button class="copy-button" data-copy="{{ $undangan['rekening'] }}">SALIN NOMOR REKENING</button></div>
+                @foreach ($dataUndangan['gifts'] as $gift)
+                <div class="bank-card reveal">
+                    <div class="bank-top">
+                        <span style="display:inline-flex;align-items:center;gap:10px">
+                            <img src="{{ $gift['logo'] }}" alt="Logo {{ $gift['bank'] }}" loading="lazy" style="width:64px;height:26px;object-fit:contain;border-radius:4px;background:#fff;padding:2px 4px">
+                            <span>{{ $gift['bank'] }}</span>
+                        </span>
+                        <span>✦</span>
+                    </div>
+                    <p class="account-number">{{ $gift['number'] }}</p>
+                    <p>a.n. {{ $gift['holder'] }}</p>
+                    <button class="copy-button" data-copy="{{ $gift['number'] }}">SALIN NOMOR REKENING</button>
+                </div>
+                @endforeach
             </section>
 
             <section class="rsvp-section section" id="rsvp">

@@ -8,6 +8,12 @@
         <div class="gifts__grid">
             @foreach ($dataUndangan['gifts'] as $gift)
                 <article class="gift-card" x-data="{ copied: false, copyError: false }">
+                    <img
+                        class="gift-card__logo"
+                        src="{{ $gift['logo'] }}"
+                        alt="Logo {{ $gift['bank'] }}"
+                        loading="lazy"
+                    >
                     <p class="gift-card__bank">{{ $gift['bank'] }}</p>
                     <p class="gift-card__number">{{ $gift['number'] }}</p>
                     <p class="gift-card__holder">a.n. {{ $gift['holder'] }}</p>
