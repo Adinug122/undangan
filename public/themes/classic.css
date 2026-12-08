@@ -1,34 +1,1367 @@
+/* ==========================================================================
+   Classic — floral navy wedding invitation
+   ========================================================================== */
+
 .theme-classic {
-    --paper-color: #fbf7f0;
-    --muted-color: #776d62;
-    --line-color: rgba(91, 73, 55, 0.18);
-    font-family: Arial, Helvetica, sans-serif;
+    --classic-navy: #223252;
+    --classic-navy-deep: #17233d;
+    --classic-cream: #fcf6e9;
+    --classic-cream-deep: #f3e8d3;
+    --classic-gold: #c6a877;
+    --classic-peach: #e7bfa0;
+    --classic-ink: #26344f;
+    --classic-muted: #7a746a;
+    --classic-line: rgba(34, 50, 82, 0.18);
+    --paper-color: var(--classic-cream);
+    --muted-color: var(--classic-muted);
+    --line-color: var(--classic-line);
+    color: var(--classic-ink);
+    background: #e9e2d5;
+    font-family: "Jost", "Segoe UI", Arial, sans-serif;
 }
 
-.theme-classic .cover h1,
-.theme-classic .hero h2,
-.theme-classic .section-heading h2,
-.theme-classic .person-card h3,
-.theme-classic .closing h2 {
-    font-family: Georgia, "Times New Roman", serif;
-    letter-spacing: -0.035em;
+.theme-classic .invitation-shell {
+    width: min(100%, 46rem);
+    background: var(--classic-cream);
+    box-shadow: 0 0 5rem rgba(23, 35, 61, 0.16);
 }
 
-.theme-classic .cover__content {
-    padding: 3rem 1rem;
+.theme-classic .classic-hero,
+.theme-classic .classic-withlove,
+.theme-classic .classic-couple,
+.theme-classic .classic-save,
+.theme-classic .classic-gallery,
+.theme-classic .classic-story,
+.theme-classic .classic-gift {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(3.5rem, 9vw, 6rem) clamp(1.25rem, 6vw, 3rem);
+    text-align: center;
 }
 
-.theme-classic .button {
+.theme-classic .classic-hero,
+.theme-classic .classic-withlove,
+.theme-classic .classic-couple,
+.theme-classic .classic-gallery,
+.theme-classic .classic-story,
+.theme-classic .classic-gift {
+    background:
+        radial-gradient(circle at 12% 0%, rgba(198, 168, 119, 0.09), transparent 26rem),
+        var(--classic-cream);
+}
+
+.theme-classic .classic-save {
+    background: var(--classic-navy);
+    color: var(--classic-cream);
+}
+
+/* --------------------------------------------------------------------------
+   Typography
+   -------------------------------------------------------------------------- */
+
+.theme-classic .classic-script {
+    font-family: "Great Vibes", "Cormorant Garamond", cursive;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0;
+}
+
+.theme-classic .classic-script span {
+    color: var(--classic-gold);
+}
+
+.theme-classic .classic-script--cover {
+    margin: 0.15rem 0 0.2rem;
+    font-size: clamp(3rem, 14vw, 4.9rem);
+    color: var(--classic-navy);
+}
+
+.theme-classic .classic-script--xl {
+    margin: 0.3rem 0 0.5rem;
+    color: var(--classic-navy);
+    font-size: clamp(3.4rem, 17vw, 6rem);
+}
+
+.theme-classic .classic-script--lg {
+    margin: 0.3rem 0 0.75rem;
+    font-size: clamp(2.8rem, 12vw, 4.4rem);
+}
+
+.theme-classic .classic-overline {
+    margin: 0;
+    font-family: "Jost", sans-serif;
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.42em;
+    line-height: 1.6;
+    text-transform: uppercase;
+}
+
+.theme-classic .classic-section-title,
+.theme-classic .wishes .section-heading h2,
+.theme-classic .classic-save__title {
+    margin: 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1.55rem, 6vw, 2.15rem);
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+
+.theme-classic .classic-body-text {
+    max-width: 34rem;
+    margin: 0 auto;
+    color: var(--classic-muted);
+    font-size: 0.9rem;
+    font-weight: 300;
+    line-height: 2;
+    letter-spacing: 0.015em;
+    white-space: pre-line;
+}
+
+.theme-classic .classic-cover__date,
+.theme-classic .classic-hero__date {
+    margin: 0.35rem 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.theme-classic .classic-hero__city {
+    margin: 0.15rem 0 0;
+    color: var(--classic-muted);
+    font-size: 0.64rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Floral ornaments
+   -------------------------------------------------------------------------- */
+
+.theme-classic .classic-floral {
+    position: absolute;
+    z-index: 0;
+    width: clamp(8rem, 34vw, 13rem);
+    pointer-events: none;
+    user-select: none;
+}
+
+.theme-classic .classic-floral img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.theme-classic .classic-floral--tl {
+    top: 0;
+    left: 0;
+}
+
+.theme-classic .classic-floral--tr {
+    top: 0;
+    right: 0;
+    transform: scaleX(-1);
+}
+
+.theme-classic .classic-floral--bl {
+    bottom: 0;
+    left: 0;
+    transform: scaleY(-1);
+}
+
+.theme-classic .classic-floral--br {
+    right: 0;
+    bottom: 0;
+    transform: scale(-1);
+}
+
+.theme-classic .classic-floral--soft {
+    opacity: 0.6;
+}
+
+.theme-classic .classic-hero > :not(.classic-floral),
+.theme-classic .classic-save > :not(.classic-floral),
+.theme-classic .classic-story > :not(.classic-floral),
+.theme-classic .classic-gift > :not(.classic-floral) {
+    position: relative;
+    z-index: 1;
+}
+
+.theme-classic .classic-story .classic-floral,
+.theme-classic .classic-gift .classic-floral {
+    opacity: 0.38;
+}
+
+.theme-classic .classic-floral--light img {
+    filter: brightness(0) invert(1);
+    opacity: 0.24;
+}
+
+.theme-classic .classic-divider {
+    width: min(100%, 16.5rem);
+    margin: 1rem auto 1.5rem;
+    opacity: 0.9;
+}
+
+.theme-classic .classic-divider img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.theme-classic .classic-divider--cover {
+    margin-block: 0.4rem 0.65rem;
+}
+
+.theme-classic .classic-divider--small {
+    width: min(100%, 11rem);
+    margin-block: 0.7rem 1.35rem;
+}
+
+.theme-classic .classic-divider--light img,
+.theme-classic .classic-save .classic-divider img {
+    filter: brightness(0) invert(1);
+    opacity: 0.55;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+
+.theme-classic .classic-button,
+.theme-classic .wishes-form .button {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.65rem 1.45rem;
+    border: 1px solid var(--classic-navy);
     border-radius: 999px;
+    background: var(--classic-navy);
+    color: var(--classic-cream);
+    cursor: pointer;
+    font-family: "Jost", sans-serif;
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    line-height: 1.3;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
-.theme-classic .person-card,
-.theme-classic .event-card,
-.theme-classic .gift-card,
-.theme-classic .wish-card {
+.theme-classic .classic-button:hover,
+.theme-classic .wishes-form .button:hover {
+    background: var(--classic-navy-deep);
+    border-color: var(--classic-navy-deep);
+    color: var(--classic-cream);
+    transform: translateY(-1px);
+}
+
+.theme-classic .classic-button--outline {
+    background: transparent;
+    color: var(--classic-navy);
+}
+
+.theme-classic .classic-button--outline:hover {
+    background: var(--classic-navy);
+    border-color: var(--classic-navy);
+    color: var(--classic-cream);
+}
+
+.theme-classic .classic-button--navy {
+    background: var(--classic-navy);
+    color: var(--classic-cream);
+}
+
+.theme-classic .classic-button:focus-visible,
+.theme-classic .classic-addinfo__toggle:focus-visible {
+    outline: 2px solid var(--classic-gold);
+    outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Cover
+   -------------------------------------------------------------------------- */
+
+.theme-classic .cover.classic-cover {
+    position: fixed;
+    inset: 0;
+    display: block;
+    width: min(100%, 46rem);
+    height: 100vh;
+    height: 100svh;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin-inline: auto;
+    padding: clamp(1.25rem, 5vw, 2.5rem);
+    overflow-x: hidden;
+    overflow-y: auto;
+    background:
+        radial-gradient(circle at 50% 15%, rgba(231, 191, 160, 0.18), transparent 22rem),
+        var(--classic-cream);
+    color: var(--classic-ink);
+    text-align: center;
+}
+
+.theme-classic .classic-cover__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    min-height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    padding: 1.5rem 0;
+}
+
+.theme-classic .classic-cover .classic-overline {
+    margin-top: 1.2rem;
+    color: var(--classic-navy);
+}
+
+.theme-classic .classic-cover .classic-script {
+    color: var(--classic-navy);
+}
+
+.theme-classic .classic-cover .classic-script span {
+    color: var(--classic-gold);
+}
+
+.theme-classic .classic-cover__guest {
+    margin: 0.9rem 0 1.3rem;
+    color: var(--classic-muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    line-height: 1.9;
+}
+
+.theme-classic .classic-cover__guest strong {
+    color: var(--classic-navy);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.theme-classic .classic-cover .classic-button {
+    min-width: 11rem;
+}
+
+/* --------------------------------------------------------------------------
+   Arched photos
+   -------------------------------------------------------------------------- */
+
+.theme-classic .classic-arch {
+    position: relative;
+    width: clamp(9rem, 38vw, 11.5rem);
+    margin: 0 auto;
+    padding: 0.38rem;
+    border: 1px solid var(--classic-gold);
+    border-radius: 999px 999px 0.35rem 0.35rem;
+    background: var(--classic-cream-deep);
+    box-shadow: 0 0 0 4px var(--classic-cream), 0 0 0 5px rgba(198, 168, 119, 0.32);
+}
+
+.theme-classic .classic-arch::after {
+    position: absolute;
+    z-index: 2;
+    inset: 0.62rem;
+    border: 1px solid rgba(34, 50, 82, 0.22);
+    border-radius: 999px 999px 0.2rem 0.2rem;
+    content: "";
+    pointer-events: none;
+}
+
+.theme-classic .classic-arch img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 999px 999px 0.2rem 0.2rem;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.theme-classic .classic-arch__monogram {
+    display: grid;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    place-items: center;
+    border-radius: 999px 999px 0.2rem 0.2rem;
+    background:
+        radial-gradient(circle at 50% 35%, rgba(231, 191, 160, 0.5), transparent 70%),
+        var(--classic-cream);
+    color: var(--classic-navy);
+    font-family: "Great Vibes", cursive;
+    font-size: 3rem;
+    line-height: 1;
+}
+
+.theme-classic .classic-arch__monogram span {
+    margin: 0 0.15rem;
+    color: var(--classic-gold);
+    font-size: 2rem;
+}
+
+.theme-classic .classic-arch--cover {
+    width: clamp(9rem, 40vw, 11.5rem);
+}
+
+.theme-classic .classic-arch--portrait {
+    width: clamp(9.5rem, 44vw, 12.5rem);
+    margin-bottom: 1.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+
+.theme-classic .classic-hero {
+    padding-block: clamp(4.5rem, 12vw, 7rem);
+}
+
+.theme-classic .classic-hero__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.theme-classic .classic-scroll {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    color: var(--classic-gold);
+    font-size: 0.55rem;
+    letter-spacing: 0.36em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.theme-classic .classic-scroll i {
+    display: block;
+    width: 1px;
+    height: 2.6rem;
+    background: linear-gradient(180deg, var(--classic-gold), transparent);
+}
+
+/* --------------------------------------------------------------------------
+   With love
+   -------------------------------------------------------------------------- */
+
+.theme-classic .classic-photo {
+    position: relative;
+    max-width: 30rem;
+    margin: 0 auto 2.5rem;
+    padding: 0.55rem;
+    border: 1px solid var(--classic-gold);
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.theme-classic .classic-photo::after {
+    position: absolute;
+    inset: 0.9rem;
+    border: 1px solid rgba(252, 246, 233, 0.7);
+    content: "";
+    pointer-events: none;
+}
+
+.theme-classic .classic-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* --------------------------------------------------------------------------
+   Bride & groom
+   -------------------------------------------------------------------------- */
+
+.theme-classic .classic-couple__frame {
+    position: relative;
+    max-width: 32rem;
+    margin: 2.25rem auto 0;
+    padding: clamp(2.5rem, 7vw, 3.5rem) clamp(1.5rem, 6vw, 2.75rem);
+    border: 1px solid var(--classic-line);
+    border-radius: 999px;
+    background:
+        radial-gradient(circle at 50% 8%, rgba(231, 191, 160, 0.12), transparent 40%),
+        rgba(255, 255, 255, 0.32);
+    box-shadow: inset 0 0 0 0.55rem var(--classic-cream);
+}
+
+.theme-classic .classic-couple__frame::before {
+    position: absolute;
+    inset: 0.8rem;
+    border: 1px solid rgba(198, 168, 119, 0.42);
+    border-radius: inherit;
+    content: "";
+    pointer-events: none;
+}
+
+.theme-classic .classic-couple__intro {
+    margin: 0 0 2rem;
+    color: var(--classic-navy);
+    font-size: clamp(1.8rem, 7vw, 2.4rem);
+}
+
+.theme-classic .classic-person {
+    position: relative;
+    z-index: 1;
+}
+
+.theme-classic .classic-person__role {
+    margin: 0;
+    color: var(--classic-gold);
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+}
+
+.theme-classic .classic-person__name {
+    margin: 0.4rem 0 0.55rem;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1.55rem, 6vw, 2rem);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+}
+
+.theme-classic .classic-person__parents {
+    max-width: 18rem;
+    margin: 0 auto 1.15rem;
+    color: var(--classic-muted);
+    font-size: 0.8rem;
+    font-weight: 300;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+.theme-classic .classic-amp {
+    position: relative;
+    z-index: 1;
+    margin: 1.35rem 0;
+    color: var(--classic-gold);
+    font-family: "Great Vibes", cursive;
+    font-size: 3.4rem;
+    line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Save the date + events
+   -------------------------------------------------------------------------- */
+
+.theme-classic .classic-save {
+    padding-block: clamp(4rem, 10vw, 6rem);
+}
+
+.theme-classic .classic-save__head,
+.theme-classic .classic-countdown,
+.theme-classic .classic-events,
+.theme-classic .classic-addinfo {
+    position: relative;
+    z-index: 1;
+}
+
+.theme-classic .classic-save__title {
+    color: var(--classic-cream);
+    letter-spacing: 0.3em;
+}
+
+.theme-classic .classic-save__intro {
+    margin: 0.6rem 0 0;
+    color: rgba(252, 246, 233, 0.65);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.theme-classic .classic-countdown {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.6rem;
+    max-width: 25rem;
+    margin: 2.25rem auto 3.5rem;
+}
+
+.theme-classic .classic-countdown > div {
+    padding: 0.9rem 0.25rem 0.75rem;
+    border: 1px solid rgba(252, 246, 233, 0.35);
     border-radius: 0.35rem;
+    background: var(--classic-cream);
+    color: var(--classic-navy);
+    text-align: center;
 }
 
-.theme-classic .person-card__photo {
-    border-radius: 48% 48% 0.25rem 0.25rem;
+.theme-classic .classic-countdown strong {
+    display: block;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.7rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.theme-classic .classic-countdown span {
+    display: block;
+    margin-top: 0.4rem;
+    color: var(--classic-muted);
+    font-size: 0.52rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.theme-classic .classic-events {
+    display: grid;
+    gap: 2.5rem;
+    max-width: 32rem;
+    margin: 0 auto;
+}
+
+.theme-classic .classic-event {
+    position: relative;
+    display: flex;
+    min-height: 26rem;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3.8rem 1.6rem 2.1rem;
+    border-radius: 999px;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(231, 191, 160, 0.2), transparent 35%),
+        var(--classic-cream);
+    color: var(--classic-navy);
+    text-align: center;
+    box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.18);
+}
+
+.theme-classic .classic-event::before {
+    position: absolute;
+    inset: 0.65rem;
+    border: 1px solid rgba(198, 168, 119, 0.5);
+    border-radius: inherit;
+    content: "";
+    pointer-events: none;
+}
+
+.theme-classic .classic-event__floral {
+    position: absolute;
+    top: -1.6rem;
+    left: 50%;
+    width: 7rem;
+    transform: translateX(-50%);
+}
+
+.theme-classic .classic-event__floral img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.theme-classic .classic-event__name {
+    margin: 0;
+    color: var(--classic-navy);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1.8rem, 7vw, 2.35rem);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.theme-classic .classic-event__note {
+    margin: 0.55rem 0 0.9rem;
+    color: var(--classic-muted);
+    font-size: 0.7rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+}
+
+.theme-classic .classic-event__date {
+    margin: 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+}
+
+.theme-classic .classic-event__time {
+    margin: 0.15rem 0 0;
+    color: var(--classic-navy);
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.theme-classic .classic-event__place {
+    margin: 0.9rem 0 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.theme-classic .classic-event__address {
+    margin: 0.3rem auto 0;
+    max-width: 20rem;
+    color: var(--classic-muted);
+    font-size: 0.76rem;
+    font-weight: 300;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.theme-classic .classic-event__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    margin-top: 1.4rem;
+}
+
+.theme-classic .classic-event--empty {
+    min-height: 15rem;
+    padding-block: 3rem;
+}
+
+.theme-classic .classic-event--empty .classic-event__name {
+    font-size: 1.6rem;
+}
+
+.theme-classic .classic-addinfo {
+    margin-top: 2.25rem;
+    text-align: center;
+}
+
+.theme-classic .classic-addinfo__toggle {
+    min-height: 2.6rem;
+    padding: 0.65rem 1.35rem;
+    border: 1px solid rgba(198, 168, 119, 0.6);
+    border-radius: 999px;
+    background: var(--classic-cream);
+    color: var(--classic-navy);
+    cursor: pointer;
+    font-family: "Jost", sans-serif;
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+.theme-classic .classic-addinfo__toggle:hover {
+    background: var(--classic-cream-deep);
+}
+
+.theme-classic .classic-addinfo__panel {
+    max-width: 27rem;
+    margin: 1rem auto 0;
+    color: rgba(252, 246, 233, 0.7);
+    font-size: 0.79rem;
+    font-weight: 300;
+    line-height: 1.9;
+}
+
+.theme-classic .classic-addinfo__panel p {
+    margin: 0.4rem 0;
+}
+
+/* --------------------------------------------------------------------------
+   Gallery
+   -------------------------------------------------------------------------- */
+
+.theme-classic .classic-gallery__feature {
+    max-width: 34rem;
+    margin: 1.4rem auto 0.6rem;
+}
+
+.theme-classic .classic-gallery__item {
+    display: block;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+}
+
+.theme-classic .classic-gallery__item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 400ms ease;
+}
+
+.theme-classic .classic-gallery__feature .classic-gallery__item img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.theme-classic .classic-gallery__item:hover img {
+    transform: scale(1.03);
+}
+
+.theme-classic .classic-gallery__masonry {
+    max-width: 34rem;
+    margin: 0 auto;
+    columns: 2;
+    column-gap: 0.6rem;
+    text-align: left;
+}
+
+.theme-classic .classic-gallery__masonry .classic-gallery__item {
+    margin-bottom: 0.6rem;
+    break-inside: avoid;
+}
+
+.theme-classic .lightbox__close {
+    border-color: rgba(252, 246, 233, 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   Love story
+   -------------------------------------------------------------------------- */
+
+.theme-classic .classic-story {
+    padding-block: clamp(4rem, 10vw, 6rem);
+}
+
+.theme-classic .classic-story__frame {
+    position: relative;
+    max-width: 32rem;
+    margin: 1.5rem auto 2.75rem;
+    padding: 3.4rem 1.75rem 2.4rem;
+    border: 1px solid var(--classic-line);
+    border-radius: 1.6rem;
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.theme-classic .classic-story__frame::before {
+    position: absolute;
+    inset: 0.55rem;
+    border: 1px solid rgba(198, 168, 119, 0.38);
+    border-radius: 1.15rem;
+    content: "";
+    pointer-events: none;
+}
+
+.theme-classic .classic-story__floral {
+    position: absolute;
+    top: -1.4rem;
+    left: 50%;
+    width: 7.5rem;
+    transform: translateX(-50%);
+}
+
+.theme-classic .classic-story__floral img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.theme-classic .classic-story__quote {
+    position: relative;
+    margin: 0;
+    color: var(--classic-navy);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1.15rem, 4.5vw, 1.5rem);
+    font-style: italic;
+    line-height: 1.7;
+}
+
+.theme-classic .classic-story__source {
+    display: block;
+    margin-top: 0.9rem;
+    color: var(--classic-muted);
+    font-size: 0.68rem;
+    font-style: normal;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.theme-classic .classic-timeline {
+    position: relative;
+    max-width: 29rem;
+    margin: 0 auto;
+    padding: 0 0 0 1.9rem;
+    list-style: none;
+    text-align: left;
+}
+
+.theme-classic .classic-timeline::before {
+    position: absolute;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    left: 0.42rem;
+    width: 1px;
+    background: var(--classic-line);
+    content: "";
+}
+
+.theme-classic .classic-timeline li {
+    position: relative;
+    padding-bottom: 1.9rem;
+}
+
+.theme-classic .classic-timeline li:last-child {
+    padding-bottom: 0;
+}
+
+.theme-classic .classic-timeline__dot {
+    position: absolute;
+    top: 0.35rem;
+    left: -1.9rem;
+    width: 0.65rem;
+    height: 0.65rem;
+    border: 1px solid var(--classic-gold);
+    border-radius: 50%;
+    background: var(--classic-cream);
+    box-shadow: 0 0 0 4px var(--classic-cream);
+}
+
+.theme-classic .classic-timeline h3 {
+    margin: 0 0 0.35rem;
+    color: var(--classic-navy);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.theme-classic .classic-timeline p {
+    margin: 0;
+    color: var(--classic-muted);
+    font-size: 0.82rem;
+    font-weight: 300;
+    line-height: 1.9;
+}
+
+/* --------------------------------------------------------------------------
+   Wedding gift
+   -------------------------------------------------------------------------- */
+
+.theme-classic .classic-gift {
+    padding-block: clamp(4rem, 10vw, 6rem);
+}
+
+.theme-classic .classic-gift__frame {
+    position: relative;
+    max-width: 31rem;
+    margin: 1.4rem auto 0;
+    padding: 3.6rem 1.6rem 2.5rem;
+    border: 1px solid var(--classic-line);
+    border-radius: 999px;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(231, 191, 160, 0.14), transparent 40%),
+        rgba(255, 255, 255, 0.32);
+}
+
+.theme-classic .classic-gift__frame::before {
+    position: absolute;
+    inset: 0.65rem;
+    border: 1px solid rgba(198, 168, 119, 0.42);
+    border-radius: inherit;
+    content: "";
+    pointer-events: none;
+}
+
+.theme-classic .classic-gift__floral {
+    position: absolute;
+    top: -1.4rem;
+    left: 50%;
+    width: 7rem;
+    transform: translateX(-50%);
+}
+
+.theme-classic .classic-gift__floral img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.theme-classic .classic-gift__text {
+    position: relative;
+    max-width: 21rem;
+    margin: 0 auto 1.5rem;
+    color: var(--classic-muted);
+    font-size: 0.84rem;
+    font-weight: 300;
+    line-height: 1.95;
+}
+
+.theme-classic .classic-gift__thanks {
+    margin: 0;
+    color: var(--classic-muted);
+    font-size: 0.82rem;
+    font-style: italic;
+}
+
+.theme-classic .classic-gift__accounts {
+    position: relative;
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 1.6rem;
+}
+
+.theme-classic .classic-giftcard {
+    padding: 1.35rem 1rem;
+    border: 1px solid rgba(34, 50, 82, 0.13);
+    border-radius: 1rem;
+    background: rgba(252, 246, 233, 0.92);
+    text-align: center;
+}
+
+.theme-classic .classic-giftcard__logo {
+    display: block;
+    width: 4rem;
+    height: 1.6rem;
+    margin: 0 auto 0.55rem;
+    object-fit: contain;
+}
+
+.theme-classic .classic-giftcard__bank {
+    margin: 0;
+    color: var(--classic-gold);
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.theme-classic .classic-giftcard__number {
+    margin: 0.35rem 0 0.15rem;
+    color: var(--classic-navy);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+}
+
+.theme-classic .classic-giftcard__holder {
+    margin: 0 0 1rem;
+    color: var(--classic-muted);
+    font-size: 0.74rem;
+}
+
+.theme-classic .classic-giftcard .classic-button {
+    min-height: 2.4rem;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.56rem;
+}
+
+/* --------------------------------------------------------------------------
+   Wishes (Livewire component)
+   -------------------------------------------------------------------------- */
+
+.theme-classic .wishes {
+    position: relative;
+    padding: clamp(3.5rem, 9vw, 5.5rem) clamp(1.25rem, 6vw, 3rem);
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 88% 5%, rgba(231, 191, 160, 0.12), transparent 20rem),
+        var(--classic-cream);
+}
+
+.theme-classic .wishes .section-heading {
+    max-width: 31rem;
+    margin: 0 auto 2rem;
+}
+
+.theme-classic .wishes .section-heading .eyebrow {
+    display: none;
+}
+
+.theme-classic .wishes .section-heading h2 {
+    color: var(--classic-navy);
+    letter-spacing: 0.18em;
+}
+
+.theme-classic .wishes .section-heading > p:last-child {
+    margin: 0.75rem auto 0;
+    max-width: 26rem;
+    color: var(--classic-muted);
+    font-size: 0.83rem;
+    font-weight: 300;
+    line-height: 1.9;
+}
+
+.theme-classic .wishes-form {
+    max-width: 31rem;
+    gap: 0.9rem;
+    margin: 0 auto 2.4rem;
+    padding: clamp(1.25rem, 5vw, 1.9rem);
+    border: 1px solid rgba(34, 50, 82, 0.13);
+    border-radius: 1.25rem;
+    background: #e4ebf2;
+    text-align: left;
+}
+
+.theme-classic .wishes-form .form-field {
+    gap: 0.35rem;
+    color: var(--classic-navy);
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.theme-classic .wishes-form .form-field input,
+.theme-classic .wishes-form .form-field textarea {
+    padding: 0.75rem 0.85rem;
+    border: 1px solid rgba(34, 50, 82, 0.16);
+    border-radius: 0.35rem;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--classic-ink);
+    font-family: "Jost", sans-serif;
+    font-size: 0.88rem;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.theme-classic .wishes-form .form-field input:focus,
+.theme-classic .wishes-form .form-field textarea:focus {
+    border-color: var(--classic-navy);
+    outline: 1px solid var(--classic-navy);
+}
+
+.theme-classic .wishes-form .form-field input[readonly] {
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.theme-classic .wishes-form .button {
+    width: 100%;
+    margin-top: 0.25rem;
+}
+
+.theme-classic .wishes-list {
+    max-width: 31rem;
+    gap: 0.7rem;
+}
+
+.theme-classic .wish-card {
+    border: 1px solid rgba(34, 50, 82, 0.12);
+    border-radius: 0.9rem;
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.theme-classic .wish-card__initial {
+    background: var(--classic-navy);
+    color: var(--classic-cream);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1rem;
+}
+
+.theme-classic .wish-card__name {
+    color: var(--classic-navy);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.theme-classic .wish-card__message {
+    color: var(--classic-muted);
+    font-size: 0.84rem;
+    font-weight: 300;
+    line-height: 1.85;
+}
+
+.theme-classic .wish-card__date {
+    color: var(--classic-gold);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.theme-classic .wishes-empty {
+    color: var(--classic-muted);
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+.theme-classic .pagination {
+    color: var(--classic-muted);
+    font-size: 0.7rem;
+}
+
+.theme-classic .pagination .button {
+    min-height: 2.4rem;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.55rem;
+}
+
+.theme-classic .form-success {
+    max-width: 31rem;
+    margin: 0 auto 1.2rem;
+    border-radius: 0.5rem;
+    background: #e6efe4;
+    color: #35553a;
+    font-size: 0.8rem;
+}
+
+/* --------------------------------------------------------------------------
+   Closing
+   -------------------------------------------------------------------------- */
+
+.theme-classic .classic-closing {
+    position: relative;
+    display: grid;
+    min-height: 40rem;
+    align-items: end;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 20%, rgba(231, 191, 160, 0.18), transparent 24rem),
+        var(--classic-navy-deep);
+    color: var(--classic-cream);
+    text-align: center;
+}
+
+.theme-classic .classic-closing__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.5;
+}
+
+.theme-classic .classic-closing__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(23, 35, 61, 0.08) 15%, rgba(23, 35, 61, 0.9) 82%);
+}
+
+.theme-classic .classic-closing__content {
+    position: relative;
+    z-index: 2;
+    padding: clamp(4rem, 12vw, 6rem) clamp(1.25rem, 6vw, 3rem) 2.5rem;
+}
+
+.theme-classic .classic-closing .classic-overline {
+    color: rgba(252, 246, 233, 0.7);
+}
+
+.theme-classic .classic-closing .classic-script {
+    color: var(--classic-cream);
+}
+
+.theme-classic .classic-closing .classic-script span {
+    color: var(--classic-gold);
+}
+
+.theme-classic .classic-closing__text {
+    max-width: 30rem;
+    margin: 0 auto 1.5rem;
+    color: rgba(252, 246, 233, 0.82);
+    font-size: 0.86rem;
+    font-weight: 300;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+.theme-classic .classic-closing__salam {
+    margin: 0;
+    color: var(--classic-cream);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    letter-spacing: 0.03em;
+}
+
+.theme-classic .classic-closing__footer {
+    margin-top: 2.5rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid rgba(252, 246, 233, 0.2);
+}
+
+.theme-classic .classic-closing__footer .classic-script {
+    margin: 0;
+    font-size: clamp(2rem, 9vw, 2.8rem);
+}
+
+.theme-classic .classic-closing__date {
+    margin: 0.35rem 0 0;
+    color: rgba(252, 246, 233, 0.6);
+    font-size: 0.58rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Music control
+   -------------------------------------------------------------------------- */
+
+.theme-classic .music-control {
+    right: max(1rem, calc((100vw - 46rem) / 2 + 1rem));
+}
+
+.theme-classic .music-control__button {
+    border-color: rgba(252, 246, 233, 0.7);
+    background: var(--classic-navy);
+    color: var(--classic-cream);
+}
+
+.theme-classic .music-control__error {
+    border-radius: 0.35rem;
+    background: var(--classic-cream);
+    color: #8a3b3b;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 520px) {
+    .theme-classic .classic-event__actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .theme-classic .classic-event__actions .classic-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .theme-classic .classic-floral {
+        width: 8.5rem;
+    }
+
+    .theme-classic .classic-couple__frame {
+        padding-inline: 1.25rem;
+    }
+
+    .theme-classic .classic-event {
+        padding-inline: 1.25rem;
+    }
+
+    .theme-classic .classic-event__actions {
+        display: grid;
+    }
+
+    .theme-classic .classic-gift__frame {
+        padding-inline: 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-classic .classic-gallery__item img,
+    .theme-classic .classic-button {
+        transition-duration: 0.01ms;
+    }
 }

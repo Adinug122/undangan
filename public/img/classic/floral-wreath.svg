@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 160" fill="none">
+    <defs>
+        <g id="leaf">
+            <path d="M0 0C10-6 23-6 34 0 23 6 10 6 0 0Z" fill="#2b3d60" fill-opacity=".14" stroke="#2b3d60" stroke-width="1"/>
+            <path d="M4 0H29" stroke="#2b3d60" stroke-width=".6" stroke-opacity=".55"/>
+        </g>
+        <g id="blossom">
+            <g fill="#edc7ab" stroke="#2b3d60" stroke-width=".9">
+                <ellipse cx="0" cy="-11" rx="5.2" ry="9.6"/>
+                <ellipse cx="0" cy="-11" rx="5.2" ry="9.6" transform="rotate(60)"/>
+                <ellipse cx="0" cy="-11" rx="5.2" ry="9.6" transform="rotate(120)"/>
+                <ellipse cx="0" cy="-11" rx="5.2" ry="9.6" transform="rotate(180)"/>
+                <ellipse cx="0" cy="-11" rx="5.2" ry="9.6" transform="rotate(240)"/>
+                <ellipse cx="0" cy="-11" rx="5.2" ry="9.6" transform="rotate(300)"/>
+            </g>
+            <circle r="3.4" fill="#c89a63" stroke="#2b3d60" stroke-width=".7"/>
+            <circle r="1" fill="#fcf6e9"/>
+        </g>
+        <g id="blossom-cream">
+            <g fill="#fcf6e9" stroke="#2b3d60" stroke-width=".8">
+                <ellipse cx="0" cy="-9" rx="4.5" ry="8"/>
+                <ellipse cx="0" cy="-9" rx="4.5" ry="8" transform="rotate(72)"/>
+                <ellipse cx="0" cy="-9" rx="4.5" ry="8" transform="rotate(144)"/>
+                <ellipse cx="0" cy="-9" rx="4.5" ry="8" transform="rotate(216)"/>
+                <ellipse cx="0" cy="-9" rx="4.5" ry="8" transform="rotate(288)"/>
+            </g>
+            <circle r="2.8" fill="#e0b77f" stroke="#2b3d60" stroke-width=".6"/>
+        </g>
+    </defs>
+
+    <g fill="#e9c3a6" opacity=".14">
+        <circle cx="130" cy="18" r="20"/>
+        <circle cx="56" cy="85" r="18"/>
+        <circle cx="204" cy="85" r="18"/>
+    </g>
+
+    <g stroke="#2b3d60" stroke-linecap="round" fill="none">
+        <path d="M22 152C22 66 72 18 130 18 188 18 238 66 238 152" stroke-width="1.6"/>
+        <path d="M38 142C42 82 80 44 130 44 180 44 218 82 222 142" stroke-width="1" stroke-opacity=".55"/>
+        <path d="M68 112C76 92 92 78 108 72" stroke-width=".9"/>
+        <path d="M192 112C184 92 168 78 152 72" stroke-width=".9"/>
+    </g>
+
+    <g color="#2b3d60">
+        <use href="#leaf" transform="translate(36 127) rotate(70) scale(.7)"/>
+        <use href="#leaf" transform="translate(54 94) rotate(38) scale(.62)"/>
+        <use href="#leaf" transform="translate(82 63) rotate(8) scale(.58)"/>
+        <use href="#leaf" transform="translate(120 46) rotate(-20) scale(.58)"/>
+        <use href="#leaf" transform="translate(160 48) rotate(-38) scale(.58)"/>
+        <use href="#leaf" transform="translate(198 66) rotate(-58) scale(.58)"/>
+        <use href="#leaf" transform="translate(220 101) rotate(-72) scale(.62)"/>
+        <use href="#leaf" transform="translate(232 135) rotate(-80) scale(.68)"/>
+        <use href="#leaf" transform="translate(95 86) rotate(-40) scale(.6)"/>
+        <use href="#leaf" transform="translate(165 86) rotate(-140) scale(.6)"/>
+    </g>
+
+    <use href="#blossom" transform="translate(130 17) scale(.9)"/>
+    <use href="#blossom" transform="translate(46 108) scale(.78)"/>
+    <use href="#blossom" transform="translate(214 108) scale(.78)"/>
+    <use href="#blossom-cream" transform="translate(88 64) scale(.72)"/>
+    <use href="#blossom-cream" transform="translate(172 64) scale(.72)"/>
+    <circle cx="28" cy="148" r="1.8" fill="#c89a63"/>
+    <circle cx="232" cy="148" r="1.8" fill="#c89a63"/>
+    <circle cx="130" cy="45" r="1.5" fill="#c89a63"/>
+</svg>

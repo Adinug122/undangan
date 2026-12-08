@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none">
+    <defs>
+        <g id="leaf">
+            <path d="M0 0C12-8 29-8 42 0 29 8 12 8 0 0Z" fill="#2b3d60" fill-opacity=".14" stroke="#2b3d60" stroke-width="1.1"/>
+            <path d="M5 0H36" stroke="#2b3d60" stroke-width=".7" stroke-opacity=".55"/>
+        </g>
+        <g id="blossom">
+            <g fill="#edc7ab" stroke="#2b3d60" stroke-width="1">
+                <ellipse cx="0" cy="-15" rx="7" ry="13"/>
+                <ellipse cx="0" cy="-15" rx="7" ry="13" transform="rotate(60)"/>
+                <ellipse cx="0" cy="-15" rx="7" ry="13" transform="rotate(120)"/>
+                <ellipse cx="0" cy="-15" rx="7" ry="13" transform="rotate(180)"/>
+                <ellipse cx="0" cy="-15" rx="7" ry="13" transform="rotate(240)"/>
+                <ellipse cx="0" cy="-15" rx="7" ry="13" transform="rotate(300)"/>
+            </g>
+            <circle r="4.6" fill="#c89a63" stroke="#2b3d60" stroke-width=".9"/>
+            <circle r="1.3" fill="#fcf6e9"/>
+        </g>
+        <g id="blossom-cream">
+            <g fill="#fcf6e9" stroke="#2b3d60" stroke-width="1">
+                <ellipse cx="0" cy="-13" rx="6.5" ry="11.5"/>
+                <ellipse cx="0" cy="-13" rx="6.5" ry="11.5" transform="rotate(72)"/>
+                <ellipse cx="0" cy="-13" rx="6.5" ry="11.5" transform="rotate(144)"/>
+                <ellipse cx="0" cy="-13" rx="6.5" ry="11.5" transform="rotate(216)"/>
+                <ellipse cx="0" cy="-13" rx="6.5" ry="11.5" transform="rotate(288)"/>
+            </g>
+            <circle r="4" fill="#e0b77f" stroke="#2b3d60" stroke-width=".8"/>
+        </g>
+        <g id="bud">
+            <path d="M0 0C-5-7 0-16 6-18 11-12 8-4 0 0Z" fill="#edc7ab" stroke="#2b3d60" stroke-width=".9"/>
+            <path d="M1-1C-1-7 0-12 4-16" stroke="#2b3d60" stroke-width=".6"/>
+        </g>
+    </defs>
+
+    <g fill="#e9c3a6" opacity=".16">
+        <circle cx="54" cy="306" r="28"/>
+        <circle cx="160" cy="228" r="32"/>
+        <circle cx="292" cy="88" r="30"/>
+        <circle cx="118" cy="268" r="20"/>
+    </g>
+
+    <g stroke="#2b3d60" stroke-linecap="round" fill="none">
+        <path d="M-10 370C55 330 105 300 150 255 200 205 245 155 290 95 320 55 340 25 372 5" stroke-width="2"/>
+        <path d="M10 362C80 355 145 345 210 320 265 298 315 270 365 245" stroke-width="1.5"/>
+        <path d="M70 305C95 265 120 240 165 225 205 212 250 195 300 160" stroke-width="1.4"/>
+        <path d="M130 255C160 280 205 290 255 282 300 275 330 255 365 230" stroke-width="1.3"/>
+        <path d="M175 212C200 185 230 170 265 150" stroke-width="1.2"/>
+        <path d="M235 148C260 125 290 112 325 105" stroke-width="1.1"/>
+        <path d="M290 95C300 70 315 50 340 35" stroke-width="1"/>
+    </g>
+
+    <g color="#2b3d60">
+        <use href="#leaf" transform="translate(36 323) rotate(-42) scale(1.05)"/>
+        <use href="#leaf" transform="translate(73 303) rotate(-18) scale(.95)"/>
+        <use href="#leaf" transform="translate(104 285) rotate(22) scale(.9)"/>
+        <use href="#leaf" transform="translate(128 260) rotate(-58)"/>
+        <use href="#leaf" transform="translate(150 244) rotate(-12) scale(.9)"/>
+        <use href="#leaf" transform="translate(172 222) rotate(38) scale(1.05)"/>
+        <use href="#leaf" transform="translate(188 205) rotate(-38) scale(.9)"/>
+        <use href="#leaf" transform="translate(212 184) rotate(18)"/>
+        <use href="#leaf" transform="translate(232 158) rotate(-52) scale(.95)"/>
+        <use href="#leaf" transform="translate(253 138) rotate(30) scale(.9)"/>
+        <use href="#leaf" transform="translate(270 112) rotate(-26)"/>
+        <use href="#leaf" transform="translate(287 90) rotate(44) scale(.9)"/>
+        <use href="#leaf" transform="translate(307 67) rotate(-14) scale(1.05)"/>
+        <use href="#leaf" transform="translate(325 45) rotate(35) scale(.9)"/>
+
+        <use href="#leaf" transform="translate(205 318) rotate(12) scale(.85)"/>
+        <use href="#leaf" transform="translate(245 300) rotate(-20) scale(.9)"/>
+        <use href="#leaf" transform="translate(280 278) rotate(22) scale(.85)"/>
+        <use href="#leaf" transform="translate(315 252) rotate(-15) scale(.9)"/>
+        <use href="#leaf" transform="translate(115 274) rotate(-70) scale(.85)"/>
+        <use href="#leaf" transform="translate(145 230) rotate(55) scale(.85)"/>
+        <use href="#leaf" transform="translate(190 196) rotate(-70) scale(.8)"/>
+        <use href="#leaf" transform="translate(238 170) rotate(60) scale(.8)"/>
+    </g>
+
+    <g>
+        <use href="#blossom" transform="translate(42 314) scale(1.2)"/>
+        <use href="#blossom" transform="translate(105 278) scale(.9)"/>
+        <use href="#blossom" transform="translate(165 228) scale(1.35)"/>
+        <use href="#blossom" transform="translate(235 162)"/>
+        <use href="#blossom" transform="translate(295 88) scale(1.25)"/>
+        <use href="#blossom" transform="translate(335 45) scale(.85)"/>
+        <use href="#blossom-cream" transform="translate(75 292) scale(.95)"/>
+        <use href="#blossom-cream" transform="translate(210 198) scale(.8)"/>
+        <use href="#blossom-cream" transform="translate(265 130) scale(.75)"/>
+        <use href="#bud" transform="translate(135 292) rotate(25)"/>
+        <use href="#bud" transform="translate(220 232) rotate(70)"/>
+        <use href="#bud" transform="translate(318 118) rotate(-25)"/>
+        <use href="#bud" transform="translate(350 20) rotate(10)"/>
+    </g>
+
+    <g fill="#c89a63">
+        <circle cx="58" cy="300" r="2.2"/>
+        <circle cx="66" cy="292" r="1.5"/>
+        <circle cx="120" cy="266" r="1.8"/>
+        <circle cx="155" cy="248" r="1.4"/>
+        <circle cx="182" cy="238" r="2"/>
+        <circle cx="248" cy="178" r="1.6"/>
+        <circle cx="278" cy="112" r="1.5"/>
+        <circle cx="310" cy="72" r="2"/>
+        <circle cx="342" cy="58" r="1.4"/>
+    </g>
+</svg>

@@ -22,7 +22,11 @@
     <link rel="canonical" href="{{ route('invitation.public', ['slug' => $undangan->slug_undangan]) }}">
     <link rel="stylesheet" href="{{ asset('themes/shared.css') }}">
     <link rel="stylesheet" href="{{ asset('themes/'.$tema.'.css') }}">
-    @if ($temaJawa)
+    @if ($tema === 'classic')
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    @elseif ($temaJawa)
         <link rel="stylesheet" href="{{ asset('css/undangan-jawa.css') }}">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
