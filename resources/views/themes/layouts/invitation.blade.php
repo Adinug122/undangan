@@ -26,6 +26,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
     @elseif ($tema === 'minimal')
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -147,6 +148,17 @@
         </script>
     @endif
     @livewireScripts
+    @if ($tema === 'classic')
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+        <script>
+            AOS.init({
+                duration: 700,
+                once: true,
+                offset: 60,
+                disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+            });
+        </script>
+    @endif
     @if ($temaTigaDimensi)
     <script type="module" src="{{ asset($tema === 'undangan-reality' ? 'js%20copy/undangan.js' : 'js%20copy/undangan-jawa.js') }}"></script>
     @endif

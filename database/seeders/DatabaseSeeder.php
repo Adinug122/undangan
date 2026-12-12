@@ -15,11 +15,29 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $this->command->info('🌱 Memulai seeding database...');
 
+        // 1. Akun admin / pengguna default.
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            'name' => 'Administrator',
+            'email' => 'admin@example.com',
+            'password' => bcrypt('password'),
         ]);
+
+        // 2. Data undangan (harus dijalankan sebelum tamu & ucapan).
+        $this->call(InvitationSeeder::class);
+        $this->call(ThemeSeeder::class);
+
+        // 3. Tamu undangan (bergantung pada undangan).
+        $this->call(GuestSeeder::class);
+
+        // 4. Ucapan doa (bergantung pada undangan & tamu).
+        $this->call(WishSeeder::class);
+
+        // 5. Testimoni & produk (independen).
+        $this->call(TestimoniSeeder::class);
+        $this->call(ProdukSeeder::class);
+
+        $this->command->info('✅ Seeding selesai.');
     }
 }

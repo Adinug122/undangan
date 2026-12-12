@@ -100,7 +100,7 @@
 
     @include('themes.partials.music')
 
-    <section class="classic-hero" id="beranda">
+    <section class="classic-hero" id="beranda" data-aos="fade-up">
         <div class="classic-floral classic-floral--tl classic-floral--soft" aria-hidden="true">
             <img src="{{ asset('img/classic/floral-corner.svg') }}" alt="">
         </div>
@@ -132,7 +132,7 @@
         </div>
     </section>
 
-    <section class="classic-withlove" id="dengan-cinta">
+    <section class="classic-withlove" id="dengan-cinta" data-aos="fade-up" data-aos-delay="100">
         @if ($featureImage)
             <figure class="classic-photo">
                 <img src="{{ $featureImage }}" alt="Foto {{ $coupleNames }}" loading="lazy">
@@ -148,7 +148,7 @@
         </div>
     </section>
 
-    <section class="classic-couple" id="mempelai">
+    <section class="classic-couple" id="mempelai" data-aos="fade-up" data-aos-delay="200">
         <h2 class="classic-section-title">Bride &amp; Groom</h2>
 
         <div class="classic-couple__frame">
@@ -198,7 +198,7 @@
         </div>
     </section>
 
-    <section class="classic-save" id="acara">
+    <section class="classic-save" id="acara" data-aos="fade-up" data-aos-delay="300">
         <div class="classic-floral classic-floral--tl classic-floral--light" aria-hidden="true">
             <img src="{{ asset('img/classic/floral-corner.svg') }}" alt="">
         </div>
@@ -293,7 +293,7 @@
     </section>
 
     @if (count($gallery) > 0)
-        <section class="classic-gallery" id="galeri">
+        <section class="classic-gallery" id="galeri" data-aos="fade-up" data-aos-delay="400">
             <h2 class="classic-section-title">Our Gallery</h2>
             <div class="classic-divider" aria-hidden="true">
                 <img src="{{ asset('img/classic/floral-divider.svg') }}" alt="">
@@ -343,7 +343,7 @@
         </section>
     @endif
 
-    <section class="classic-story" id="cerita">
+    <section class="classic-story" id="cerita" data-aos="fade-up" data-aos-delay="500">
         <div class="classic-floral classic-floral--tl classic-floral--soft" aria-hidden="true">
             <img src="{{ asset('img/classic/floral-corner.svg') }}" alt="">
         </div>
@@ -382,7 +382,7 @@
         </ol>
     </section>
 
-    <section class="classic-gift" id="hadiah">
+    <section class="classic-gift" id="hadiah" data-aos="fade-up" data-aos-delay="600">
         <div class="classic-floral classic-floral--tl classic-floral--soft" aria-hidden="true">
             <img src="{{ asset('img/classic/floral-corner.svg') }}" alt="">
         </div>
@@ -448,7 +448,7 @@
 
     @include('themes.partials.wishes')
 
-    <section class="classic-closing" id="penutup">
+    <section class="classic-closing" id="penutup" data-aos="fade-up" data-aos-delay="700">
         @if ($featureImage)
             <img class="classic-closing__bg" src="{{ $featureImage }}" alt="" loading="lazy">
         @endif
